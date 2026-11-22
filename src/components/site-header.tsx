@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useBag } from '@/components/bag-provider'
+import { CathBurleyWordmark } from '@/components/brand-logo'
 
 const NAV_LINKS = [
   { href: '/shop', label: 'Shop All' },
@@ -37,9 +38,10 @@ export function SiteHeader() {
 
         <Link
           href="/"
-          className="font-serif text-2xl sm:text-[26px] tracking-[0.12em] uppercase text-ink hover:text-brass transition-colors"
+          className="text-ink hover:text-brass transition-colors py-1"
+          aria-label="Cath Burley Jewellery — Home"
         >
-          Cath Burley
+          <CathBurleyWordmark className="h-7 sm:h-8 w-auto" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

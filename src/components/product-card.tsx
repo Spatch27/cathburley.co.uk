@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { formatGBP } from '@/lib/format'
 import type { ProductWithVariants } from '@/lib/inventory'
+import { CathBurleyMonogram } from '@/components/brand-logo'
 
 export function ProductCard({ product }: { product: ProductWithVariants }) {
   const availableCount = product.variants.filter(
@@ -31,8 +32,8 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
             }`}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center font-serif text-lg text-muted">
-            Cath Burley
+          <div className="flex h-full w-full items-center justify-center text-muted/40">
+            <CathBurleyMonogram className="h-12 w-auto" />
           </div>
         )}
 

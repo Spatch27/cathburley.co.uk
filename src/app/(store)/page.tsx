@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Gift, Hammer, ShieldCheck } from 'lucide-react'
 import { getPublishedProducts } from '@/lib/inventory'
 import { ProductCard } from '@/components/product-card'
+import { CathBurleyMonogram } from '@/components/brand-logo'
 
 export const dynamic = 'force-dynamic'
 
@@ -148,6 +149,7 @@ export default async function HomePage() {
             />
           </div>
           <div className="lg:col-span-7 lg:pl-6">
+            <CathBurleyMonogram className="h-9 w-auto text-ink/85 mb-5" />
             <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
               The Studio
             </p>

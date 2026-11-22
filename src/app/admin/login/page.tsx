@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Lock } from 'lucide-react'
+import { CathBurleyMonogram, CathBurleyWordmark } from '@/components/brand-logo'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -39,16 +40,19 @@ export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-ivory px-4">
       <div className="w-full max-w-sm border border-stone bg-white p-8 shadow-sm">
-        <div className="flex items-center gap-2 text-brass">
-          <Lock className="h-4 w-4" />
-          <p className="text-[11px] font-semibold tracking-[0.2em] uppercase">
-            Studio Admin
-          </p>
+        <div className="flex items-center justify-between">
+          <CathBurleyMonogram className="h-8 w-auto text-ink" />
+          <div className="flex items-center gap-1.5 text-brass">
+            <Lock className="h-3.5 w-3.5" />
+            <p className="text-[10px] font-semibold tracking-[0.2em] uppercase">
+              Studio Admin
+            </p>
+          </div>
         </div>
 
-        <h1 className="mt-3 font-serif text-3xl text-ink">
-          Cath Burley Jewellery
-        </h1>
+        <div className="mt-5">
+          <CathBurleyWordmark className="h-6 w-auto text-ink" />
+        </div>
         <p className="mt-1.5 text-xs text-muted">
           Sign in to manage pieces, variants, photos, and orders.
         </p>

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { ExternalLink, LogOut, Package, ShoppingBag } from 'lucide-react'
+import { CathBurleyMonogram } from '@/components/brand-logo'
 
 export function AdminNav() {
   const pathname = usePathname()
@@ -23,11 +24,11 @@ export function AdminNav() {
         <div className="flex items-center gap-6 sm:gap-8">
           <Link
             href="/admin"
-            className="font-serif text-xl sm:text-2xl tracking-[0.08em] text-ink"
+            className="flex items-center gap-2.5 text-ink hover:text-brass transition-colors"
           >
-            Cath Burley{' '}
-            <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-brass align-middle ml-1">
-              Admin
+            <CathBurleyMonogram className="h-6 w-auto" />
+            <span className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-brass">
+              Studio Admin
             </span>
           </Link>
 
