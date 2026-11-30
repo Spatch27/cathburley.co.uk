@@ -50,14 +50,6 @@ export function SiteFooter() {
                   Bracelets
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/shop?category=bangles"
-                  className="hover:text-ink transition-colors"
-                >
-                  Bangles
-                </Link>
-              </li>
             </ul>
           </div>
 

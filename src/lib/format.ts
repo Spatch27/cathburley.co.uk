@@ -9,7 +9,6 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   necklaces: 'Necklaces',
   earrings: 'Earrings',
   bracelets: 'Bracelets',
-  bangles: 'Bangles',
   rings: 'Rings',
 }
 

@@ -386,7 +386,7 @@ const CATALOG: CatalogProduct[] = [
     subtitle: '925 Sterling Silver & 24ct Gold Plated Star Charm',
     description:
       'A sleek solid sterling silver round bangle accented with a playful hand-formed 24ct gold plated star charm.',
-    category: 'bangles',
+    category: 'bracelets',
     materials: '925 sterling silver, 24ct gold plated on silver star charm',
     dimensions: 'Solid round silver wire bangle',
     pricePence: 16000,
@@ -401,7 +401,7 @@ const CATALOG: CatalogProduct[] = [
     subtitle: 'Pair of Hand-Hammered 925 Sterling Silver Bangles',
     description:
       'A harmonious duo of lightly hammered sterling silver bangles designed to catch the light and jingle softly on the wrist.',
-    category: 'bangles',
+    category: 'bracelets',
     materials: 'Solid 925 sterling silver',
     dimensions: 'Set of two hammered sterling silver bangles',
     pricePence: 15000,

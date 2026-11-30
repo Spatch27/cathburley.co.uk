@@ -14,7 +14,6 @@ export const PRODUCT_CATEGORIES = [
   'necklaces',
   'earrings',
   'bracelets',
-  'bangles',
   'rings',
 ] as const
 

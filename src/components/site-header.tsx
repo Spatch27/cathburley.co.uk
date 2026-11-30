@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { href: '/shop?category=necklaces', label: 'Necklaces' },
   { href: '/shop?category=earrings', label: 'Earrings' },
   { href: '/shop?category=bracelets', label: 'Bracelets' },
-  { href: '/shop?category=bangles', label: 'Bangles' },
   { href: '/about', label: 'Studio & Care' },
 ]
 
