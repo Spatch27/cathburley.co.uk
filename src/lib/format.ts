@@ -6,11 +6,11 @@ export const ROYAL_MAIL_SPECIAL_DELIVERY_PENCE = 850 // £8.50
 export const RESERVATION_MINUTES = 30
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
-  pendants: 'Pendants',
   necklaces: 'Necklaces',
-  rings: 'Rings',
   earrings: 'Earrings',
   bracelets: 'Bracelets',
+  bangles: 'Bangles',
+  rings: 'Rings',
 }
 
 export function formatGBP(pence: number): string {

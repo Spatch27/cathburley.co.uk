@@ -27,3 +27,8 @@ npm-debug.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local studio photo batches (uploaded via /admin to Vercel Blob)
+jewellery jpegs/
+jewellery-edited/
+.env*

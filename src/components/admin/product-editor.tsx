@@ -44,7 +44,7 @@ export function ProductEditor({
   const [slugTouched, setSlugTouched] = useState(Boolean(product))
   const [subtitle, setSubtitle] = useState(product?.subtitle ?? '')
   const [category, setCategory] = useState<ProductCategory>(
-    (product?.category as ProductCategory) ?? 'pendants'
+    (product?.category as ProductCategory) ?? 'necklaces'
   )
   const [pricePounds, setPricePounds] = useState(
     product ? (product.pricePence / 100).toFixed(2).replace(/\.00$/, '') : '48'

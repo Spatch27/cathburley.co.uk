@@ -11,11 +11,11 @@ import {
 import { relations } from 'drizzle-orm'
 
 export const PRODUCT_CATEGORIES = [
-  'pendants',
   'necklaces',
-  'rings',
   'earrings',
   'bracelets',
+  'bangles',
+  'rings',
 ] as const
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
@@ -44,7 +44,7 @@ export const products = pgTable(
     title: text('title').notNull(),
     subtitle: text('subtitle').notNull().default(''),
     description: text('description').notNull().default(''),
-    category: text('category').notNull().default('pendants'),
+    category: text('category').notNull().default('necklaces'),
     materials: text('materials').notNull().default(''),
     dimensions: text('dimensions').notNull().default(''),
     pricePence: integer('price_pence').notNull(),

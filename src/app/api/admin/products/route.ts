@@ -27,7 +27,7 @@ const createProductSchema = z.object({
   slug: z.string().max(160).optional(),
   subtitle: z.string().max(240).optional().default(''),
   description: z.string().max(4000).optional().default(''),
-  category: z.enum(PRODUCT_CATEGORIES).default('pendants'),
+  category: z.enum(PRODUCT_CATEGORIES).default('necklaces'),
   materials: z.string().max(400).optional().default(''),
   dimensions: z.string().max(400).optional().default(''),
   pricePence: z.number().int().min(100),

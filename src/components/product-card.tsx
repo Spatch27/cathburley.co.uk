@@ -12,6 +12,12 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
   const isSoldOut = availableCount === 0
   const coverImage = product.images[0] || product.variants[0]?.imageUrl || null
 
+  const prices = product.variants.map((v) => v.pricePence ?? product.pricePence)
+  const minPrice = prices.length > 0 ? Math.min(...prices) : product.pricePence
+  const maxPrice = prices.length > 0 ? Math.max(...prices) : product.pricePence
+  const priceLabel =
+    minPrice !== maxPrice ? `From ${formatGBP(minPrice)}` : formatGBP(minPrice)
+
   const badgeText = isSoldOut
     ? 'Sold'
     : totalVariants > 1
@@ -62,7 +68,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
           )}
         </div>
         <p className="text-sm font-medium text-ink shrink-0 pt-0.5">
-          {formatGBP(product.pricePence)}
+          {priceLabel}
         </p>
       </div>
     </Link>

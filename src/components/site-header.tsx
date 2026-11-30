@@ -8,9 +8,10 @@ import { CathBurleyWordmark } from '@/components/brand-logo'
 
 const NAV_LINKS = [
   { href: '/shop', label: 'Shop All' },
-  { href: '/shop?category=pendants', label: 'Pendants' },
-  { href: '/shop?category=rings', label: 'Rings' },
+  { href: '/shop?category=necklaces', label: 'Necklaces' },
   { href: '/shop?category=earrings', label: 'Earrings' },
+  { href: '/shop?category=bracelets', label: 'Bracelets' },
+  { href: '/shop?category=bangles', label: 'Bangles' },
   { href: '/about', label: 'Studio & Care' },
 ]
 

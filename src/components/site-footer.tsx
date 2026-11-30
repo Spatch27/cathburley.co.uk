@@ -28,18 +28,10 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/shop?category=pendants"
+                  href="/shop?category=necklaces"
                   className="hover:text-ink transition-colors"
                 >
-                  Letter &amp; Studio Pendants
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop?category=rings"
-                  className="hover:text-ink transition-colors"
-                >
-                  One-of-a-Kind Rings
+                  Necklaces
                 </Link>
               </li>
               <li>
@@ -48,6 +40,22 @@ export function SiteFooter() {
                   className="hover:text-ink transition-colors"
                 >
                   Earrings
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/shop?category=bracelets"
+                  className="hover:text-ink transition-colors"
+                >
+                  Bracelets
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/shop?category=bangles"
+                  className="hover:text-ink transition-colors"
+                >
+                  Bangles
                 </Link>
               </li>
             </ul>

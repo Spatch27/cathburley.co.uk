@@ -38,19 +38,19 @@ export default async function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/shop?category=pendants"
+                href="/shop?category=necklaces"
                 className="inline-flex items-center gap-2 border border-stone px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ink hover:border-ink transition-colors"
               >
-                Letter Pendants
+                Necklaces
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-7 order-1 lg:order-2">
-            <div className="relative aspect-[4/3] overflow-hidden bg-linen border border-stone/70">
+            <div className="relative aspect-[3/2] overflow-hidden bg-linen border border-stone/70">
               <Image
-                src="/images/demo/hero-studio.jpg"
-                alt="Cath Burley handmade sterling silver jewellery on travertine stone and linen"
+                src="/images/hero-composite.jpg"
+                alt="Curated gallery of Cath Burley handmade sterling silver and 24ct gold plated necklaces, bracelets, bangles, and earrings"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -141,8 +141,8 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-linen/70 border border-stone p-8 sm:p-14">
           <div className="lg:col-span-5 relative aspect-square overflow-hidden border border-stone/70">
             <Image
-              src="/images/demo/letter-pendant.jpg"
-              alt="Hand-stamped sterling silver disc pendant"
+              src="/images/studio-hallmark.jpg"
+              alt="Hand-forged sterling silver link bracelet with Cath Burley CB hallmark tag"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"
