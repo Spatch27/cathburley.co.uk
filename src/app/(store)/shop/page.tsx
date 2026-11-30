@@ -19,10 +19,18 @@ export default async function ShopPage({
   const activeCategory = params.category || 'all'
   const showSold = params.sold !== 'hide'
 
-  const items = await getPublishedProducts({
-    category: activeCategory,
+  const allItems = await getPublishedProducts({
     includeSoldOut: showSold,
   })
+
+  const populatedCategories = PRODUCT_CATEGORIES.filter((cat) =>
+    allItems.some((item) => item.category === cat)
+  )
+
+  const items =
+    activeCategory === 'all'
+      ? allItems
+      : allItems.filter((item) => item.category === activeCategory)
 
   const buildHref = (cat: string, sold: boolean) => {
     const q = new URLSearchParams()
@@ -62,7 +70,7 @@ export default async function ShopPage({
             >
               All
             </Link>
-            {PRODUCT_CATEGORIES.map((cat) => (
+            {populatedCategories.map((cat) => (
               <Link
                 key={cat}
                 href={buildHref(cat, showSold)}

@@ -111,7 +111,7 @@ const CATALOG: CatalogProduct[] = [
     materials: '24ct gold plated on 925 sterling silver',
     dimensions: '18" gold plated sterling silver chain',
     pricePence: 14000,
-    imageFiles: ['P1067620.jpg', 'P1067483.jpg', 'P1067480.jpg'],
+    imageFiles: ['P1067620.jpg'],
     featured: true,
     sortOrder: 4,
     variants: [{ label: 'One of a Kind', sku: 'CB-GHLC-01' }],
@@ -311,6 +311,21 @@ const CATALOG: CatalogProduct[] = [
         imageFile: 'P1067470.jpg',
       },
     ],
+  },
+  {
+    slug: 'gold-heart-love-disc-necklace',
+    title: 'Gold Heart & Love Disc Necklace',
+    subtitle: '24ct Gold Plated on Sterling Silver · Hand-Stamped Disc',
+    description:
+      'A luminous 24ct gold plated circular pendant hand-stamped with a radiant sunburst heart and LOVE motif, suspended from a tall handmade bail on a fine gold plated chain.',
+    category: 'necklaces',
+    materials: '24ct gold plated on 925 sterling silver',
+    dimensions: '18" fine gold plated chain',
+    pricePence: 12000,
+    imageFiles: ['P1067625.jpg'],
+    featured: false,
+    sortOrder: 14,
+    variants: [{ label: 'One of a Kind', sku: 'CB-GHLD-01' }],
   },
 
   // ========================
