@@ -49,8 +49,8 @@ export default async function HomePage() {
           <div className="lg:col-span-7 order-1 lg:order-2">
             <div className="relative aspect-[3/2] overflow-hidden bg-linen border border-stone/70">
               <Image
-                src="/images/hero-composite.jpg"
-                alt="Curated gallery of Cath Burley handmade sterling silver and 24ct gold plated necklaces, bracelets, bangles, and earrings"
+                src="/images/hero-necklaces.jpg"
+                alt="Six handmade Cath Burley 24ct gold plated necklaces suspended in a row: bird, hammered heart, twin fish with gemstone drop, hand-stamped love disc, sunburst circle, and heart cuff pendants"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 58vw"
