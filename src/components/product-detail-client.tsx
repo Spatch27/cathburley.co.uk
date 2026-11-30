@@ -27,7 +27,7 @@ export function ProductDetailClient({
     firstAvailable?.id ?? ''
   )
   const [activeImage, setActiveImage] = useState<string>(
-    firstAvailable?.imageUrl || product.images[0] || ''
+    product.images[0] || firstAvailable?.imageUrl || ''
   )
 
   const selectedVariant =

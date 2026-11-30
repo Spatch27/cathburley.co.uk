@@ -10,7 +10,11 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
   ).length
   const totalVariants = product.variants.length
   const isSoldOut = availableCount === 0
-  const coverImage = product.images[0] || product.variants[0]?.imageUrl || null
+  const coverImage =
+    product.images.find((url) => !url.includes('/catalog-modelled/')) ||
+    product.variants[0]?.imageUrl ||
+    product.images[0] ||
+    null
 
   const prices = product.variants.map((v) => v.pricePence ?? product.pricePence)
   const minPrice = prices.length > 0 ? Math.min(...prices) : product.pricePence
