@@ -1,11 +1,110 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
-import { getProductBySlug, getPublishedProducts } from '@/lib/inventory'
+import {
+  getProductBySlug,
+  getPublishedProducts,
+  type ProductWithVariants,
+} from '@/lib/inventory'
 import { ProductDetailClient } from '@/components/product-detail-client'
 import { ProductCard } from '@/components/product-card'
 
 export const dynamic = 'force-dynamic'
+
+const SUBTYPE_KEYWORDS = [
+  'bangle',
+  'bracelet',
+  'hoop',
+  'dangle',
+  'drop',
+  'stud',
+  'flower',
+  'link',
+] as const
+
+const MOTIF_KEYWORDS = [
+  'heart',
+  'star',
+  'moon',
+  'sun',
+  'fish',
+  'disc',
+  'circle',
+  'porcelain',
+  'bird',
+  'letter',
+  'love',
+  'stone',
+] as const
+
+function getEffectivePrice(p: ProductWithVariants): number {
+  const prices = p.variants.map((v) => v.pricePence ?? p.pricePence)
+  return prices.length > 0 ? Math.min(...prices) : p.pricePence
+}
+
+function getSearchText(p: ProductWithVariants): string {
+  return `${p.title} ${p.subtitle} ${p.materials}`.toLowerCase()
+}
+
+function getRelatedProducts(
+  current: ProductWithVariants,
+  candidates: ProductWithVariants[],
+  limit = 3
+): ProductWithVariants[] {
+  const currentText = getSearchText(current)
+  const currentPrice = getEffectivePrice(current)
+  const currentSubtypes = SUBTYPE_KEYWORDS.filter((k) => currentText.includes(k))
+  const currentMotifs = MOTIF_KEYWORDS.filter((k) => currentText.includes(k))
+  const currentIsGold = currentText.includes('gold')
+  const currentIsSilver =
+    currentText.includes('silver') && !currentText.includes('24ct gold')
+
+  return candidates
+    .filter((p) => p.id !== current.id)
+    .map((candidate) => {
+      const text = getSearchText(candidate)
+      const priceDiffPounds =
+        Math.abs(getEffectivePrice(candidate) - currentPrice) / 100
+
+      let score = 0
+      // 1. Strongly prioritise the same category (necklaces, earrings, bracelets)
+      if (candidate.category === current.category) {
+        score += 1000
+      }
+
+      // 2. Prioritise matching jewellery form/sub-type (e.g. bangle -> bangle, hoop -> hoop, link -> link)
+      const sharedSubtypes = currentSubtypes.filter((k) => text.includes(k))
+      score += sharedSubtypes.length * 140
+
+      // 3. Secondary boost for shared motif (heart, star, moon, flower, disc, fish)
+      const sharedMotifs = currentMotifs.filter((k) => text.includes(k))
+      score += Math.min(sharedMotifs.length, 2) * 35
+
+      // 4. Gentle boost for matching primary metal finish
+      const candIsGold = text.includes('gold')
+      const candIsSilver = text.includes('silver') && !text.includes('24ct gold')
+      if (
+        (currentIsGold && candIsGold) ||
+        (currentIsSilver && candIsSilver)
+      ) {
+        score += 20
+      }
+
+      // 5. Closest in price wins within the same category & sub-type (-2 pts per £1 difference)
+      score -= priceDiffPounds * 2
+
+      return { candidate, score, priceDiffPounds }
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score
+      if (a.priceDiffPounds !== b.priceDiffPounds) {
+        return a.priceDiffPounds - b.priceDiffPounds
+      }
+      return a.candidate.sortOrder - b.candidate.sortOrder
+    })
+    .slice(0, limit)
+    .map((entry) => entry.candidate)
+}
 
 export async function generateMetadata({
   params,
@@ -33,9 +132,7 @@ export default async function ProductPage({
   }
 
   const allPublished = await getPublishedProducts({ includeSoldOut: false })
-  const related = allPublished
-    .filter((p) => p.id !== product.id)
-    .slice(0, 3)
+  const related = getRelatedProducts(product, allPublished, 3)
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-8 pb-16">
