@@ -7,7 +7,10 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <Link href="/" className="inline-block text-ink hover:text-brass transition-colors">
+            <Link
+              href="/"
+              className="inline-block text-ink hover:text-brass transition-colors duration-300"
+            >
               <CathBurleyStacked className="h-14 w-auto" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted max-w-xs">
@@ -22,14 +25,14 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               <li>
-                <Link href="/shop" className="hover:text-ink transition-colors">
+                <Link href="/shop" className="link-editorial hover:text-ink">
                   All Pieces
                 </Link>
               </li>
               <li>
                 <Link
                   href="/shop?category=necklaces"
-                  className="hover:text-ink transition-colors"
+                  className="link-editorial hover:text-ink"
                 >
                   Necklaces
                 </Link>
@@ -37,7 +40,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/shop?category=earrings"
-                  className="hover:text-ink transition-colors"
+                  className="link-editorial hover:text-ink"
                 >
                   Earrings
                 </Link>
@@ -45,7 +48,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/shop?category=bracelets"
-                  className="hover:text-ink transition-colors"
+                  className="link-editorial hover:text-ink"
                 >
                   Bracelets
                 </Link>
@@ -59,14 +62,14 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               <li>
-                <Link href="/about" className="hover:text-ink transition-colors">
+                <Link href="/about" className="link-editorial hover:text-ink">
                   About the Studio
                 </Link>
               </li>
               <li>
                 <Link
                   href="/about#delivery"
-                  className="hover:text-ink transition-colors"
+                  className="link-editorial hover:text-ink"
                 >
                   UK Delivery &amp; Returns
                 </Link>
@@ -74,7 +77,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/about#care"
-                  className="hover:text-ink transition-colors"
+                  className="link-editorial hover:text-ink"
                 >
                   Jewellery Care
                 </Link>
@@ -82,7 +85,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/admin"
-                  className="text-muted/70 hover:text-ink transition-colors"
+                  className="link-editorial text-muted/70 hover:text-ink"
                 >
                   Studio Admin
                 </Link>

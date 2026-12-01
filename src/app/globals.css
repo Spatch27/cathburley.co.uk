@@ -12,6 +12,10 @@
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
+:root {
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -21,4 +25,101 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   Sitewide Cohesive Interaction & Motion System
+   ============================================================ */
+
+/* Editorial hairline underline — shared across header, footer, text CTAs */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: color 260ms var(--ease-atelier);
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms var(--ease-atelier);
+}
+
+.link-editorial:hover::after,
+.link-editorial:focus-visible::after,
+.link-editorial[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Primary & outline tactile button rules */
+.btn-primary {
+  transition:
+    background-color 280ms var(--ease-atelier),
+    border-color 280ms var(--ease-atelier),
+    color 280ms var(--ease-atelier),
+    transform 180ms var(--ease-atelier),
+    box-shadow 280ms var(--ease-atelier);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 22px -12px rgba(28, 25, 23, 0.45);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-outline {
+  transition:
+    background-color 240ms var(--ease-atelier),
+    border-color 240ms var(--ease-atelier),
+    color 240ms var(--ease-atelier),
+    transform 180ms var(--ease-atelier);
+}
+
+.btn-outline:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Smooth PDP image switch crossfade */
+@keyframes atelier-fade-in {
+  from {
+    opacity: 0.4;
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-atelier-fade {
+  animation: atelier-fade-in 320ms var(--ease-atelier) both;
+}
+
+/* Consistent focus ring */
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -101,7 +101,7 @@ export default function AboutPage() {
       <div className="pt-8 border-t border-stone">
         <Link
           href="/shop"
-          className="inline-block bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark transition-colors"
+          className="btn-primary inline-block bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark"
         >
           Browse Available Pieces
         </Link>

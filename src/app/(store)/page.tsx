@@ -32,14 +32,14 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2.5 bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark transition-colors"
+                className="btn-primary group inline-flex items-center gap-2.5 bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark"
               >
                 Explore the Collection
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/shop?category=necklaces"
-                className="inline-flex items-center gap-2 border border-stone px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ink hover:border-ink transition-colors"
+                className="btn-outline inline-flex items-center gap-2 border border-stone px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ink hover:border-ink hover:bg-linen/70"
               >
                 Necklaces
               </Link>
@@ -116,10 +116,10 @@ export default async function HomePage() {
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-ink hover:text-brass transition-colors"
+            className="link-editorial group inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-ink hover:text-brass py-0.5"
           >
             View All Pieces
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
           </Link>
         </div>
 
@@ -165,10 +165,10 @@ export default async function HomePage() {
             </p>
             <Link
               href="/about"
-              className="mt-7 inline-flex items-center gap-2 border-b border-ink pb-1 text-xs font-medium tracking-[0.16em] uppercase text-ink hover:text-brass hover:border-brass transition-colors"
+              className="link-editorial group mt-7 inline-flex items-center gap-2 pb-0.5 text-xs font-medium tracking-[0.16em] uppercase text-ink hover:text-brass"
             >
               Read the Studio Story &amp; Care Guide
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

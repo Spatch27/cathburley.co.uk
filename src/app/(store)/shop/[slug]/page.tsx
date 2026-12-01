@@ -139,9 +139,9 @@ export default async function ProductPage({
       <div className="mb-8">
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-muted hover:text-ink transition-colors"
+          className="link-editorial group inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-muted hover:text-ink py-0.5"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1" />
           Back to Collection
         </Link>
       </div>

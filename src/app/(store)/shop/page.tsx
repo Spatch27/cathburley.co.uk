@@ -62,10 +62,10 @@ export default async function ShopPage({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={buildHref('all', showSold)}
-              className={`px-4 py-2 text-xs tracking-[0.14em] uppercase border transition-colors ${
+              className={`btn-outline px-4 py-2 text-xs tracking-[0.14em] uppercase border ${
                 activeCategory === 'all'
                   ? 'border-ink bg-ink text-ivory'
-                  : 'border-stone text-muted hover:border-ink hover:text-ink'
+                  : 'border-stone text-muted hover:border-ink hover:bg-linen/70 hover:text-ink'
               }`}
             >
               All
@@ -74,10 +74,10 @@ export default async function ShopPage({
               <Link
                 key={cat}
                 href={buildHref(cat, showSold)}
-                className={`px-4 py-2 text-xs tracking-[0.14em] uppercase border transition-colors ${
+                className={`btn-outline px-4 py-2 text-xs tracking-[0.14em] uppercase border ${
                   activeCategory === cat
                     ? 'border-ink bg-ink text-ivory'
-                    : 'border-stone text-muted hover:border-ink hover:text-ink'
+                    : 'border-stone text-muted hover:border-ink hover:bg-linen/70 hover:text-ink'
                 }`}
               >
                 {CATEGORY_LABELS[cat]}
@@ -87,7 +87,7 @@ export default async function ShopPage({
 
           <Link
             href={buildHref(activeCategory, !showSold)}
-            className="text-xs tracking-[0.12em] uppercase text-muted hover:text-ink underline underline-offset-4"
+            className="link-editorial text-xs tracking-[0.12em] uppercase text-muted hover:text-ink py-0.5"
           >
             {showSold ? 'Available Only' : 'Show Sold Archive'}
           </Link>

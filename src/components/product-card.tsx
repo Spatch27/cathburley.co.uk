@@ -30,14 +30,14 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
 
   return (
     <Link href={`/shop/${product.slug}`} className="group block">
-      <div className="relative aspect-square overflow-hidden bg-linen border border-stone/60">
+      <div className="relative aspect-square overflow-hidden bg-linen border border-stone/60 transition-[border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-brass/60 group-hover:shadow-[0_14px_32px_-20px_rgba(28,25,23,0.28)]">
         {coverImage ? (
           <Image
             src={coverImage}
             alt={product.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+            className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045] ${
               isSoldOut ? 'opacity-65 grayscale-[20%]' : ''
             }`}
           />
@@ -49,10 +49,10 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
 
         <div className="absolute top-3 left-3">
           <span
-            className={`inline-block px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase backdrop-blur-sm ${
+            className={`inline-block px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase backdrop-blur-sm transition-colors duration-300 ${
               isSoldOut
                 ? 'bg-ink/80 text-ivory'
-                : 'bg-ivory/90 text-ink border border-stone/70'
+                : 'bg-ivory/90 text-ink border border-stone/70 group-hover:border-brass/50'
             }`}
           >
             {badgeText}
@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-serif text-xl leading-snug text-ink group-hover:text-brass transition-colors">
+          <h3 className="font-serif text-xl leading-snug text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-brass-dark">
             {product.title}
           </h3>
           {product.subtitle && (
@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
             </p>
           )}
         </div>
-        <p className="text-sm font-medium text-ink shrink-0 pt-0.5">
+        <p className="text-sm font-medium text-ink shrink-0 pt-0.5 transition-colors duration-300 group-hover:text-brass-dark">
           {priceLabel}
         </p>
       </div>

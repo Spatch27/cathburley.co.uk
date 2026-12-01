@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Lock, Trash2, X } from 'lucide-react'
@@ -17,7 +17,19 @@ export function BagDrawer() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (!isOpen) return null
+  useEffect(() => {
+    if (!isOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeBag()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen, closeBag])
 
   const remainingForFree = Math.max(
     0,
@@ -65,13 +77,27 @@ export function BagDrawer() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div
+      aria-hidden={!isOpen}
+      className={`fixed inset-0 z-50 flex justify-end transition-visibility duration-350 ${
+        isOpen ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
+    >
       <div
-        className="fixed inset-0 bg-ink/40 backdrop-blur-[2px] transition-opacity"
+        className={`fixed inset-0 bg-ink/40 backdrop-blur-[2px] transition-opacity duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpen ? 'opacity-100' : 'opacity-0'
+        }`}
         onClick={closeBag}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-ivory shadow-2xl">
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping bag"
+        className={`relative z-10 flex h-full w-full max-w-md flex-col bg-ivory shadow-2xl transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
         <div className="flex items-center justify-between border-b border-stone px-6 py-5">
           <div>
             <h2 className="font-serif text-2xl text-ink">Your Bag</h2>
@@ -135,7 +161,7 @@ export function BagDrawer() {
               <Link
                 href="/shop"
                 onClick={closeBag}
-                className="mt-6 inline-flex items-center gap-2 border border-ink px-6 py-2.5 text-xs tracking-[0.16em] uppercase text-ink hover:bg-ink hover:text-ivory transition-colors"
+                className="btn-outline mt-6 inline-flex items-center gap-2 border border-ink px-6 py-2.5 text-xs tracking-[0.16em] uppercase text-ink hover:bg-ink hover:text-ivory"
               >
                 Browse Collection
               </Link>
@@ -215,14 +241,14 @@ export function BagDrawer() {
               type="button"
               onClick={handleCheckout}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark disabled:opacity-60 transition-colors cursor-pointer"
+              className="btn-primary group flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark disabled:opacity-60 cursor-pointer"
             >
               {loading ? (
                 'Reserving your piece…'
               ) : (
                 <>
                   Proceed to Checkout
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
                 </>
               )}
             </button>

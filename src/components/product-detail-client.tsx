@@ -90,12 +90,13 @@ export function ProductDetailClient({
         <div className="relative aspect-square overflow-hidden bg-linen border border-stone/70">
           {displayImage ? (
             <Image
+              key={displayImage}
               src={displayImage}
               alt={product.title}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover"
+              className="object-cover animate-atelier-fade"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center font-serif text-2xl text-muted">
@@ -111,10 +112,10 @@ export function ProductDetailClient({
                 key={img}
                 type="button"
                 onClick={() => setActiveImage(img)}
-                className={`relative aspect-square overflow-hidden border transition-all cursor-pointer ${
+                className={`group relative aspect-square overflow-hidden border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                   displayImage === img
                     ? 'border-ink ring-1 ring-ink'
-                    : 'border-stone/70 opacity-75 hover:opacity-100'
+                    : 'border-stone/70 opacity-75 hover:opacity-100 hover:border-brass/70'
                 }`}
               >
                 <Image
@@ -122,7 +123,7 @@ export function ProductDetailClient({
                   alt={`${product.title} studio view`}
                   fill
                   sizes="120px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
               </button>
             ))}
@@ -187,12 +188,12 @@ export function ProductDetailClient({
                       key={variant.id}
                       type="button"
                       onClick={() => handleSelectVariant(variant.id)}
-                      className={`relative h-12 flex items-center justify-center border font-serif text-lg transition-all cursor-pointer ${
+                      className={`btn-outline relative h-12 flex items-center justify-center border font-serif text-lg cursor-pointer ${
                         active
                           ? 'border-ink bg-ink text-ivory'
                           : sold || reserved
                             ? 'border-stone/70 bg-linen/70 text-muted/50 line-through hover:border-stone'
-                            : 'border-stone bg-ivory text-ink hover:border-ink'
+                            : 'border-stone bg-ivory text-ink hover:border-ink hover:bg-linen/60'
                       }`}
                       title={
                         sold
@@ -218,12 +219,12 @@ export function ProductDetailClient({
                       key={variant.id}
                       type="button"
                       onClick={() => handleSelectVariant(variant.id)}
-                      className={`px-4 py-2.5 text-xs tracking-[0.08em] border transition-all cursor-pointer ${
+                      className={`btn-outline px-4 py-2.5 text-xs tracking-[0.08em] border cursor-pointer ${
                         active
                           ? 'border-ink bg-ink text-ivory'
                           : sold || reserved
                             ? 'border-stone/70 bg-linen/70 text-muted/60 line-through'
-                            : 'border-stone bg-ivory text-ink hover:border-ink'
+                            : 'border-stone bg-ivory text-ink hover:border-ink hover:bg-linen/60'
                       }`}
                     >
                       {variant.label}
@@ -247,7 +248,7 @@ export function ProductDetailClient({
             <button
               type="button"
               onClick={handleAddToBag}
-              className="flex w-full items-center justify-center gap-2.5 bg-ink px-6 py-4 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark transition-colors cursor-pointer"
+              className="btn-primary group flex w-full items-center justify-center gap-2.5 bg-ink px-6 py-4 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark cursor-pointer"
             >
               {alreadyInBag ? (
                 <>
