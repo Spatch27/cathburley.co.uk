@@ -14,8 +14,8 @@ export function SiteFooter() {
               <CathBurleyStacked className="h-14 w-auto" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted max-w-xs">
-              One-of-a-kind contemporary jewellery, hand-forged in small batches
-              in the UK using recycled sterling silver, gold, and natural stones.
+              Handmade silver and 24ct gold-plated jewellery, all individually
+              made in my workroom in beautiful East Devon.
             </p>
           </div>
 

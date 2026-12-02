@@ -22,17 +22,17 @@ export default function AboutPage() {
         </h1>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
           <p>
-            Every piece at Cath Burley Jewellery is crafted by hand in small
-            studio batches in the UK. Working predominantly with recycled 925
-            sterling silver, warm gold accents, and carefully sourced natural
-            stones, each design embraces gentle hammered textures and organic
-            forms.
+            Every piece of jewellery is hand-crafted in my little workshop in
+            beautiful East Devon. I work predominantly with recycled silver and
+            also 24ct gold plate, creating handmade silver and gold-plated
+            pieces that embrace gentle hammered textures and organic forms.
           </p>
           <p>
-            Because every pendant, ring, and pair of earrings is individually
-            shaped and stamped at the bench, pieces are offered as true
-            one-of-a-kind originals. Once a piece or specific stamped letter has
-            found its home, it is marked sold until the next studio release.
+            Because every pendant, bracelet, and pair of earrings is
+            individually shaped and stamped at the bench, pieces are offered as
+            true one-of-a-kind originals. Once a piece or specific stamped
+            letter has found its home, it is marked sold until the next studio
+            release.
           </p>
         </div>
       </section>

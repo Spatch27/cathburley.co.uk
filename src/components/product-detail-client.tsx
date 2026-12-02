@@ -276,7 +276,7 @@ export function ProductDetailClient({
 
           {product.variants.length === 1 && isAvailable && (
             <p className="text-center text-xs text-muted">
-              Only 1 available — ready to post from Cath&apos;s UK studio
+              Only 1 available — ready to post from Cath&apos;s East Devon studio
             </p>
           )}
         </div>

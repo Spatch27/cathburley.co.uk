@@ -19,15 +19,14 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
             <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
-              Handmade in the UK · Small Batch Studio
+              Handmade in East Devon · Small Batch Studio
             </p>
             <h1 className="mt-4 font-serif text-5xl sm:text-6xl leading-[1.05] text-ink">
-              One-of-a-kind silver &amp; stone jewellery
+              One-of-a-kind silver &amp; gold jewellery
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted">
-              Every pendant, ring, and hoop is hand-forged at the bench from
-              recycled sterling silver and brushed gold. No moulds, no mass
-              production—each piece exists as a singular original.
+              Handmade silver and 24ct gold-plated jewellery, all individually
+              made in my workroom in beautiful East Devon.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -157,11 +156,10 @@ export default async function HomePage() {
               Quietly textured, shaped by hand
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted">
-              Working in recycled 925 sterling silver, 9ct gold accents, and
-              individually chosen gemstones, Cath Burley creates tactile
-              everyday jewellery designed to age gracefully with the wearer.
-              Each hammered mark and hand-stamped letter carries the subtle
-              imprint of the maker&apos;s hand.
+              Every piece of jewellery is hand-crafted in my little workshop in
+              Devon. I work predominantly with recycled silver and 24ct gold
+              plate—embracing gentle hammered textures, organic forms, and the
+              subtle imprint of the maker&apos;s hand.
             </p>
             <Link
               href="/about"
