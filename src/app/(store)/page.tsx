@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { ArrowRight, Hammer, ShieldCheck } from 'lucide-react'
 import { getPublishedProducts } from '@/lib/inventory'
 import { ProductCard } from '@/components/product-card'
-import { CathBurleyMonogram } from '@/components/brand-logo'
 
 export const dynamic = 'force-dynamic'
 
@@ -123,40 +122,16 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* Craft Story */}
+      {/* Studio Hallmark Showcase */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-linen/70 border border-stone p-8 sm:p-14">
-          <div className="lg:col-span-5 relative aspect-square overflow-hidden border border-stone/70">
-            <Image
-              src="/images/studio-hallmark.jpg"
-              alt="Hand-forged sterling silver link bracelet with Cath Burley CB hallmark tag"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="lg:col-span-7 lg:pl-6">
-            <CathBurleyMonogram className="h-9 w-auto text-ink/85 mb-5" />
-            <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
-              The Studio
-            </p>
-            <h2 className="mt-3 font-serif text-4xl text-ink leading-tight">
-              Quietly textured, shaped by hand
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-muted">
-              I work with silver, brass and 24ct gold plate, all individually
-              made in my workshop in beautiful East Devon—embracing gentle
-              hammered textures, organic forms, and the subtle imprint of the
-              maker&apos;s hand.
-            </p>
-            <Link
-              href="/about"
-              className="link-editorial group mt-7 inline-flex items-center gap-2 pb-0.5 text-xs font-medium tracking-[0.16em] uppercase text-ink hover:text-brass"
-            >
-              Read the Studio Story &amp; Care Guide
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
-            </Link>
-          </div>
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden bg-linen border border-stone/70">
+          <Image
+            src="/images/studio-hallmark.jpg"
+            alt="Hand-forged sterling silver link bracelet with Cath Burley CB hallmark tag"
+            fill
+            sizes="(max-width: 1280px) 100vw, 1152px"
+            className="object-cover object-center"
+          />
         </div>
       </section>
     </div>
