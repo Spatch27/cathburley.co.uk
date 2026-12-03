@@ -26,7 +26,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
     ? 'Sold'
     : totalVariants > 1
       ? `${availableCount} of ${totalVariants} available`
-      : 'One of a Kind'
+      : null
 
   return (
     <Link href={`/shop/${product.slug}`} className="group block">
@@ -47,17 +47,19 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
           </div>
         )}
 
-        <div className="absolute top-3 left-3">
-          <span
-            className={`inline-block px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase backdrop-blur-sm transition-colors duration-300 ${
-              isSoldOut
-                ? 'bg-ink/80 text-ivory'
-                : 'bg-ivory/90 text-ink border border-stone/70 group-hover:border-brass/50'
-            }`}
-          >
-            {badgeText}
-          </span>
-        </div>
+        {badgeText && (
+          <div className="absolute top-3 left-3">
+            <span
+              className={`inline-block px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase backdrop-blur-sm transition-colors duration-300 ${
+                isSoldOut
+                  ? 'bg-ink/80 text-ivory'
+                  : 'bg-ivory/90 text-ink border border-stone/70 group-hover:border-brass/50'
+              }`}
+            >
+              {badgeText}
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="mt-4 flex items-start justify-between gap-4">

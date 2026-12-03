@@ -55,7 +55,7 @@ export function AdminProductsList({
       <div className="border border-stone bg-white p-12 text-center">
         <p className="font-serif text-2xl text-ink">No pieces added yet</p>
         <p className="mt-2 text-sm text-muted">
-          Add your first one-of-a-kind piece or letter pendant batch.
+          Add your first jewellery piece to the collection.
         </p>
         <Link
           href="/admin/products/new"

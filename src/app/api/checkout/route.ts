@@ -124,7 +124,7 @@ export async function POST(req: Request) {
             unit_amount: item.pricePence,
             product_data: {
               name: `${item.productTitle} — ${item.variantLabel}`,
-              description: 'Handmade one-of-a-kind jewellery by Cath Burley',
+              description: 'Handmade jewellery by Cath Burley',
               ...(absoluteImage ? { images: [absoluteImage] } : {}),
             },
           },

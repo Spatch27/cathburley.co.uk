@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Gift, Hammer, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Hammer, ShieldCheck } from 'lucide-react'
 import { getPublishedProducts } from '@/lib/inventory'
 import { ProductCard } from '@/components/product-card'
 import { CathBurleyMonogram } from '@/components/brand-logo'
@@ -19,10 +19,10 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
             <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
-              Handmade in East Devon · Small Batch Studio
+              Handmade in East Devon
             </p>
             <h1 className="mt-4 font-serif text-5xl sm:text-6xl leading-[1.05] text-ink">
-              One-of-a-kind silver &amp; gold jewellery
+              Silver and gold jewellery
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted">
               Handmade silver and 24ct gold-plated jewellery, all individually
@@ -62,28 +62,16 @@ export default async function HomePage() {
 
       {/* Studio Values Strip */}
       <section className="border-y border-stone bg-linen/60">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 gap-8 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3">
             <Hammer className="h-5 w-5 text-brass shrink-0 mt-0.5 stroke-[1.5]" />
             <div>
               <p className="text-xs font-semibold tracking-[0.15em] uppercase text-ink">
-                Truly One of a Kind
+                Handmade in East Devon
               </p>
               <p className="mt-1 text-xs text-muted">
-                Every listing is an individual handmade piece—what you see is
-                the exact piece you receive.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3">
-            <Gift className="h-5 w-5 text-brass shrink-0 mt-0.5 stroke-[1.5]" />
-            <div>
-              <p className="text-xs font-semibold tracking-[0.15em] uppercase text-ink">
-                Ready to Gift
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                Presented in a cotton-lined jewellery box with a silver
-                polishing cloth and care card.
+                Individually made in silver, brass, and 24ct gold plate in Cath&apos;s
+                Devon workshop.
               </p>
             </div>
           </div>
@@ -156,10 +144,10 @@ export default async function HomePage() {
               Quietly textured, shaped by hand
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted">
-              Every piece of jewellery is hand-crafted in my little workshop in
-              Devon. I work predominantly with recycled silver and 24ct gold
-              plate—embracing gentle hammered textures, organic forms, and the
-              subtle imprint of the maker&apos;s hand.
+              I work with silver, brass and 24ct gold plate, all individually
+              made in my workshop in beautiful East Devon—embracing gentle
+              hammered textures, organic forms, and the subtle imprint of the
+              maker&apos;s hand.
             </p>
             <Link
               href="/about"

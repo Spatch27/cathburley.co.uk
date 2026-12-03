@@ -9,8 +9,10 @@ const MODELLED_DIR = path.join(process.cwd(), 'jewellery-modelled')
 
 async function main() {
   const db = getDb()
+  const filterSlugs = new Set(process.argv.slice(2))
   const entries = (await fs.readdir(MODELLED_DIR))
     .filter((f) => f.endsWith('.jpg') || f.endsWith('.jpeg'))
+    .filter((f) => filterSlugs.size === 0 || filterSlugs.has(f.replace(/\.(jpe?g)$/i, '')))
     .sort()
 
   if (entries.length === 0) {

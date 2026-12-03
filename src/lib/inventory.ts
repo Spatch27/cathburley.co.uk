@@ -183,7 +183,7 @@ export async function reserveVariantsForCheckout(
     return {
       ok: false,
       error: names
-        ? `Sorry, ${names} is no longer available — each piece is one of a kind.`
+        ? `Sorry, ${names} is no longer available.`
         : 'One or more pieces in your bag are no longer available.',
       unavailableIds,
     }

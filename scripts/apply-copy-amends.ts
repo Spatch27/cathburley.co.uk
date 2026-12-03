@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm'
 import { getDb } from '../src/db'
-import { products } from '../src/db/schema'
+import { products, variants } from '../src/db/schema'
 
 interface CopyUpdate {
   description: string
@@ -102,7 +102,7 @@ const COPY_AMENDS: Record<string, CopyUpdate> = {
     dimensions: '3cm drop · Open hoops',
   },
   'large-flower-stud-earrings': {
-    description: 'One-of-a-kind large flower studs, 24ct gold plated on brass.',
+    description: 'Large flower studs, 24ct gold plated on brass.',
     dimensions: '2.5cm · Stud & butterfly backs',
   },
   'flower-cluster-stud-earrings': {
@@ -241,6 +241,13 @@ async function main() {
     updated++
     console.log(`  [OK] ${slug}`)
   }
+
+  const renamed = await db
+    .update(variants)
+    .set({ label: 'Standard', updatedAt: new Date() })
+    .where(eq(variants.label, 'One of a Kind'))
+    .returning({ id: variants.id })
+  console.log(`Renamed ${renamed.length} 'One of a Kind' variant labels -> 'Standard'.`)
 
   console.log(`\nCopy amends complete! Updated ${updated}/${Object.keys(COPY_AMENDS).length} products.`)
   if (missing.length > 0) {

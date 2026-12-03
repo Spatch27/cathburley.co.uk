@@ -19,11 +19,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Cath Burley Jewellery — Handmade One-of-a-Kind Studio Jewellery',
+    default: 'Cath Burley Jewellery — Silver and Gold Jewellery',
     template: '%s · Cath Burley Jewellery',
   },
   description:
-    'One-of-a-kind contemporary jewellery handmade in the UK by Cath Burley. Recycled sterling silver, natural gemstones, and hand-stamped letter pendants.',
+    'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon by Cath Burley.',
   metadataBase: new URL('https://cathburley.co.uk'),
 }
 

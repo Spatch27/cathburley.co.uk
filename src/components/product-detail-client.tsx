@@ -136,8 +136,8 @@ export function ProductDetailClient({
         <div className="border-b border-stone pb-6">
           <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
             {product.variants.length > 1
-              ? `Small Batch · ${availableCount} of ${product.variants.length} Available`
-              : 'One of a Kind Studio Piece'}
+              ? `${availableCount} of ${product.variants.length} Available`
+              : 'Handmade in East Devon'}
           </p>
           <h1 className="mt-2 font-serif text-4xl sm:text-[42px] leading-[1.1] text-ink">
             {product.title}
@@ -268,15 +268,13 @@ export function ProductDetailClient({
               disabled
               className="flex w-full items-center justify-center gap-2 bg-stone/70 px-6 py-4 text-xs font-medium tracking-[0.18em] uppercase text-muted cursor-not-allowed"
             >
-              {isReserved
-                ? 'Currently Reserved in Checkout'
-                : 'Sold — One of a Kind'}
+              {isReserved ? 'Currently Reserved in Checkout' : 'Sold'}
             </button>
           )}
 
           {product.variants.length === 1 && isAvailable && (
             <p className="text-center text-xs text-muted">
-              Only 1 available — ready to post from Cath&apos;s East Devon studio
+              Ready to post from Cath&apos;s East Devon workshop
             </p>
           )}
         </div>
@@ -317,7 +315,7 @@ export function ProductDetailClient({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-stone/70 text-[11px]">
             <div className="flex items-start gap-2">
               <Sparkles className="h-4 w-4 text-brass shrink-0 mt-0.5" />
-              <span>Hand-finished &amp; gift boxed</span>
+              <span>Handcrafted in East Devon</span>
             </div>
             <div className="flex items-start gap-2">
               <Package className="h-4 w-4 text-brass shrink-0 mt-0.5" />

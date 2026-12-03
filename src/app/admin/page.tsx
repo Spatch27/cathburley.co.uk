@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
           <div>
             <h1 className="font-serif text-3xl text-ink">Jewellery Pieces</h1>
             <p className="text-xs text-muted mt-1">
-              Manage photos, one-of-a-kind variants, and live stock status.
+              Manage photos, variants, and live stock status.
             </p>
           </div>
 

@@ -73,7 +73,7 @@ export function ProductEditor({
         }))
       : [
           {
-            label: 'One of a Kind',
+            label: 'Standard',
             sku: '',
             pricePounds: '',
             imageUrl: '',
@@ -173,7 +173,7 @@ export function ProductEditor({
       const base =
         prev.length === 1 &&
         !prev[0].id &&
-        prev[0].label === 'One of a Kind'
+        (prev[0].label === 'Standard' || prev[0].label === 'One of a Kind')
           ? []
           : prev
       const existingSet = new Set(base.map((v) => v.label.toLowerCase()))
@@ -245,7 +245,7 @@ export function ProductEditor({
       })
 
     if (cleanedVariants.length === 0) {
-      setError('Add at least one variant (e.g. "One of a Kind" or letters).')
+      setError('Add at least one variant (e.g. "Standard" or letters).')
       return
     }
 
@@ -488,12 +488,11 @@ export function ProductEditor({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-serif text-2xl text-ink">
-                  One-of-a-Kind Variants
+                  Piece Variants
                 </h2>
                 <p className="text-xs text-muted mt-0.5">
-                  Each variant represents 1 unique piece (e.g. individual
-                  letters A, C, E or a single &ldquo;One of a Kind&rdquo;
-                  entry).
+                  Each variant represents 1 individual piece (e.g. letters A, C,
+                  E or a single &ldquo;Standard&rdquo; entry).
                 </p>
               </div>
               <button

@@ -53,9 +53,9 @@ export default async function ShopPage({
             : 'All Pieces'}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted">
-          Each piece is handmade in small batches and offered as a singular
-          original (stock = 1). Sold pieces remain visible in the archive so you
-          can explore past studio work.
+          Handmade silver, brass, and 24ct gold-plated jewellery, all
+          individually made in East Devon. Sold pieces remain visible in the
+          archive so you can explore past work.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
@@ -100,7 +100,7 @@ export default async function ShopPage({
             No pieces currently listed in this category
           </p>
           <p className="mt-2 text-sm text-muted">
-            Check back soon for the next small batch or view all studio pieces.
+            Check back soon for new pieces or view the full collection.
           </p>
           <Link
             href="/shop"

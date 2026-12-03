@@ -102,7 +102,7 @@ export function BagDrawer() {
           <div>
             <h2 className="font-serif text-2xl text-ink">Your Bag</h2>
             <p className="text-xs text-muted">
-              Each piece is one of a kind and reserved for 30 minutes at checkout
+              Items are reserved for 30 minutes at checkout
             </p>
           </div>
           <button
@@ -155,8 +155,8 @@ export function BagDrawer() {
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
               <p className="font-serif text-2xl text-ink">Your bag is empty</p>
               <p className="mt-2 text-sm text-muted max-w-xs">
-                Explore current one-of-a-kind silver and gemstone pieces from the
-                studio.
+                Explore current handmade silver, brass, and gold-plated pieces
+                from the workshop.
               </p>
               <Link
                 href="/shop"
@@ -195,9 +195,13 @@ export function BagDrawer() {
                         >
                           {item.productTitle}
                         </Link>
-                        <p className="mt-0.5 text-xs text-muted">
-                          {item.variantLabel} · One of a kind
-                        </p>
+                        {item.variantLabel &&
+                          item.variantLabel !== 'Standard' &&
+                          item.variantLabel !== 'One of a Kind' && (
+                            <p className="mt-0.5 text-xs text-muted">
+                              {item.variantLabel}
+                            </p>
+                          )}
                       </div>
                       <button
                         type="button"
