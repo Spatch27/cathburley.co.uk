@@ -71,14 +71,14 @@ export default function AboutPage() {
           <div className="relative aspect-[3/2] overflow-hidden bg-linen border border-stone/70">
             <Image
               src="/images/about-east-devon-beach.jpg"
-              alt="Cath Burley and her dog on the pebble beach at Budleigh Salterton in East Devon"
+              alt="Cath Burley and her dog on Exmouth Beach in East Devon"
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
               className="object-cover"
             />
           </div>
           <figcaption className="mt-3 text-xs tracking-[0.12em] uppercase text-muted">
-            East Devon coast · Budleigh Salterton
+            East Devon · Exmouth Beach
           </figcaption>
         </figure>
       </section>
