@@ -25,11 +25,6 @@ export default function AboutPage() {
             I work with silver, brass and 24ct gold plate, all individually made
             in my workshop in beautiful East Devon.
           </p>
-          <p>
-            Every pendant, bracelet, and pair of earrings is individually shaped
-            and stamped at the bench, embracing gentle hammered textures and
-            organic forms.
-          </p>
         </div>
       </section>
 
