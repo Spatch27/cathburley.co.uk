@@ -6,6 +6,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Mail,
   Package,
   ShieldCheck,
   ShoppingBag,
@@ -22,6 +23,8 @@ import {
 } from '@/lib/format'
 import type { ProductWithVariants } from '@/lib/inventory'
 
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+
 export function ProductDetailClient({
   product,
 }: {
@@ -36,6 +39,8 @@ export function ProductDetailClient({
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
     firstAvailable?.id ?? ''
   )
+  const [selectedLetter, setSelectedLetter] = useState<string>('')
+  const [letterError, setLetterError] = useState(false)
   const [activeImage, setActiveImage] = useState<string>(
     product.images[0] || firstAvailable?.imageUrl || ''
   )
@@ -88,9 +93,27 @@ export function ProductDetailClient({
     product.variants.length > 1 &&
     product.variants.every((v) => v.label.trim().length <= 3)
 
-  const alreadyInBag = selectedVariant ? hasVariant(selectedVariant.id) : false
+  const requiresLetterChoice = product.slug === 'letter-with-heart-necklace'
+  const customOption =
+    requiresLetterChoice && selectedLetter
+      ? `Letter ${selectedLetter}`
+      : undefined
+
+  const alreadyInBag = selectedVariant
+    ? hasVariant(selectedVariant.id, customOption)
+    : false
   const isAvailable = selectedVariant?.status === 'available'
   const isReserved = selectedVariant?.status === 'reserved'
+  const isSold = selectedVariant?.status === 'sold'
+  const isMadeToOrderEnquiry = Boolean(product.madeToOrder && isSold)
+
+  const enquirySubject = encodeURIComponent(
+    `Made to order enquiry: ${product.title}`
+  )
+  const enquiryBody = encodeURIComponent(
+    `Hi Cath,\n\nI saw the ${product.title} on cathburley.co.uk and would love to enquire about having one made to order.\n\nBest wishes,`
+  )
+  const enquiryHref = `mailto:cathburley@live.co.uk?subject=${enquirySubject}&body=${enquiryBody}`
 
   function handleSelectVariant(variantId: string) {
     setSelectedVariantId(variantId)
@@ -102,16 +125,29 @@ export function ProductDetailClient({
 
   function handleAddToBag() {
     if (!selectedVariant || !isAvailable) return
+    if (requiresLetterChoice && !selectedLetter) {
+      setLetterError(true)
+      return
+    }
     if (alreadyInBag) {
       openBag()
       return
     }
+    const baseLabel = selectedVariant.label
+    const combinedLabel = customOption
+      ? baseLabel && baseLabel !== 'Standard' && baseLabel !== 'One of a Kind'
+        ? `${baseLabel} · ${customOption}`
+        : customOption
+      : baseLabel
+
     addItem({
       variantId: selectedVariant.id,
       productId: product.id,
       productSlug: product.slug,
       productTitle: product.title,
-      variantLabel: selectedVariant.label,
+      variantLabel: combinedLabel,
+      customOption,
+      madeToOrder: product.madeToOrder,
       pricePence: displayPrice,
       imageUrl: selectedVariant.imageUrl || product.images[0] || null,
     })
@@ -184,9 +220,13 @@ export function ProductDetailClient({
       <div className="lg:col-span-5 flex flex-col">
         <div className="border-b border-stone pb-6">
           <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
-            {product.variants.length > 1
-              ? `${availableCount} of ${product.variants.length} Available`
-              : 'Handmade in East Devon'}
+            {isMadeToOrderEnquiry
+              ? 'Sold · Available Made to Order'
+              : product.madeToOrder
+                ? 'Made to Order in East Devon'
+                : product.variants.length > 1
+                  ? `${availableCount} of ${product.variants.length} Available`
+                  : 'Handmade in East Devon'}
           </p>
           <h1 className="mt-2 font-serif text-4xl sm:text-[42px] leading-[1.1] text-ink">
             {product.title}
@@ -204,7 +244,12 @@ export function ProductDetailClient({
           <div className="py-6 border-b border-stone">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold tracking-[0.16em] uppercase text-ink">
-                Choose {isCompactTileGrid ? 'Letter' : 'Option'}
+                Choose{' '}
+                {isCompactTileGrid
+                  ? 'Letter'
+                  : requiresLetterChoice
+                    ? 'Finish'
+                    : 'Option'}
               </p>
               {selectedVariant && (
                 <p className="text-xs text-muted">
@@ -217,7 +262,9 @@ export function ProductDetailClient({
                     }
                   >
                     {selectedVariant.status === 'available'
-                      ? 'Available'
+                      ? product.madeToOrder
+                        ? 'Made to Order'
+                        : 'Available'
                       : selectedVariant.status === 'reserved'
                         ? 'Reserved'
                         : 'Sold'}
@@ -284,10 +331,70 @@ export function ProductDetailClient({
               </div>
             )}
 
-            <p className="mt-3 text-[11px] text-muted">
-              Only one of each {isCompactTileGrid ? 'letter' : 'variation'} is
-              made per batch.
-            </p>
+            {!product.madeToOrder && (
+              <p className="mt-3 text-[11px] text-muted">
+                Only one of each {isCompactTileGrid ? 'letter' : 'variation'} is
+                made per batch.
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Made-to-Order Letter Picker (A–Z) */}
+        {requiresLetterChoice && isAvailable && (
+          <div className="py-6 border-b border-stone">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-ink">
+                Choose Letter (A–Z)
+              </p>
+              <p
+                className={`text-xs ${
+                  letterError && !selectedLetter
+                    ? 'text-red-700 font-medium'
+                    : 'text-muted'
+                }`}
+              >
+                {selectedLetter
+                  ? `Selected: Letter ${selectedLetter}`
+                  : 'Select any letter'}
+              </p>
+            </div>
+
+            <div className="mt-4 grid grid-cols-7 sm:grid-cols-9 gap-2">
+              {ALPHABET.map((letter) => {
+                const active = selectedLetter === letter
+                return (
+                  <button
+                    key={letter}
+                    type="button"
+                    onClick={() => {
+                      setSelectedLetter(letter)
+                      setLetterError(false)
+                    }}
+                    className={`btn-outline h-10 flex items-center justify-center border font-serif text-base cursor-pointer ${
+                      active
+                        ? 'border-ink bg-ink text-ivory'
+                        : 'border-stone bg-ivory text-ink hover:border-ink hover:bg-linen/60'
+                    }`}
+                    aria-pressed={active}
+                    aria-label={`Choose letter ${letter}`}
+                  >
+                    {letter}
+                  </button>
+                )
+              })}
+            </div>
+
+            {letterError && !selectedLetter ? (
+              <p className="mt-3 text-xs text-red-700">
+                Please pick a letter A–Z above before adding to your bag.
+              </p>
+            ) : (
+              <p className="mt-3 text-[11px] text-muted">
+                Each letter is made to order by hand in East Devon — please
+                allow a little extra time for making before posting.
+              </p>
+            )}
           </div>
         )}
 
@@ -307,10 +414,36 @@ export function ProductDetailClient({
               ) : (
                 <>
                   <ShoppingBag className="h-4 w-4" />
-                  Add to Bag · {formatGBP(displayPrice)}
+                  {requiresLetterChoice && selectedLetter
+                    ? `Add to Bag · Letter ${selectedLetter} · ${formatGBP(displayPrice)}`
+                    : `Add to Bag · ${formatGBP(displayPrice)}`}
                 </>
               )}
             </button>
+          ) : isMadeToOrderEnquiry ? (
+            <div className="space-y-3">
+              <div className="flex w-full items-center justify-center gap-2 border border-stone bg-linen/70 px-6 py-3 text-xs font-medium tracking-[0.18em] uppercase text-muted">
+                Sold · Available Made to Order
+              </div>
+              <a
+                href={enquiryHref}
+                className="btn-primary flex w-full items-center justify-center gap-2.5 bg-ink px-6 py-4 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark"
+              >
+                <Mail className="h-4 w-4" />
+                Enquire to Order
+              </a>
+              <p className="text-center text-xs text-muted">
+                This piece is currently sold, but Cath can make one to order in
+                East Devon. Email{' '}
+                <a
+                  href={enquiryHref}
+                  className="link-editorial text-ink hover:text-brass"
+                >
+                  cathburley@live.co.uk
+                </a>{' '}
+                to enquire.
+              </p>
+            </div>
           ) : (
             <button
               type="button"
@@ -321,7 +454,7 @@ export function ProductDetailClient({
             </button>
           )}
 
-          {product.variants.length === 1 && isAvailable && (
+          {product.variants.length === 1 && isAvailable && !product.madeToOrder && (
             <p className="text-center text-xs text-muted">
               Ready to post from Cath&apos;s East Devon workshop
             </p>

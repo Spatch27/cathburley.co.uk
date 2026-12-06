@@ -14,9 +14,19 @@ import {
   ROYAL_MAIL_TRACKED_48_PENCE,
 } from '@/lib/format'
 
-const checkoutSchema = z.object({
-  variantIds: z.array(z.string().uuid()).min(1).max(20),
+const checkoutItemSchema = z.object({
+  variantId: z.string().uuid(),
+  customOption: z.string().trim().min(1).max(60).optional(),
 })
+
+const checkoutSchema = z.union([
+  z.object({
+    items: z.array(checkoutItemSchema).min(1).max(20),
+  }),
+  z.object({
+    variantIds: z.array(z.string().uuid()).min(1).max(20),
+  }),
+])
 
 function resolveOrigin(req: Request): string {
   const origin = req.headers.get('origin')
@@ -41,7 +51,12 @@ export async function POST(req: Request) {
       )
     }
 
-    const reservation = await reserveVariantsForCheckout(parsed.data.variantIds)
+    const requestedItems =
+      'items' in parsed.data
+        ? parsed.data.items
+        : parsed.data.variantIds.map((variantId) => ({ variantId }))
+
+    const reservation = await reserveVariantsForCheckout(requestedItems)
     if (!reservation.ok) {
       metric('checkout.session.created', 1, { outcome: 'unavailable' })
       return NextResponse.json(
@@ -129,14 +144,25 @@ export async function POST(req: Request) {
                 item.variantLabel !== 'One of a Kind'
                   ? `${item.productTitle} — ${item.variantLabel}`
                   : item.productTitle,
-              description: 'Handmade jewellery by Cath Burley',
+              description: item.madeToOrder
+                ? 'Handmade to order by Cath Burley in East Devon'
+                : 'Handmade jewellery by Cath Burley',
               ...(absoluteImage ? { images: [absoluteImage] } : {}),
             },
           },
         }
       }),
       metadata: {
-        variantIds: reservation.items.map((i) => i.variantId).join(','),
+        variantIds: Array.from(
+          new Set(reservation.items.map((i) => i.variantId))
+        ).join(','),
+        orderLines: JSON.stringify(
+          reservation.items.map((i) =>
+            i.customOption
+              ? { v: i.variantId, c: i.customOption }
+              : { v: i.variantId }
+          )
+        ),
       },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout/cancelled?session_id={CHECKOUT_SESSION_ID}`,

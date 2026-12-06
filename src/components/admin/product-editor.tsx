@@ -57,6 +57,7 @@ export function ProductEditor({
   const [images, setImages] = useState<string[]>(product?.images ?? [])
   const [featured, setFeatured] = useState(product?.featured ?? true)
   const [published, setPublished] = useState(product?.published ?? true)
+  const [madeToOrder, setMadeToOrder] = useState(product?.madeToOrder ?? false)
 
   const [variantRows, setVariantRows] = useState<EditableVariant[]>(
     product?.variants.length
@@ -263,6 +264,7 @@ export function ProductEditor({
         images,
         featured,
         published,
+        madeToOrder,
         variants: cleanedVariants,
       }
 
@@ -650,6 +652,21 @@ export function ProductEditor({
                 className="h-4 w-4 accent-ink"
               />
               Featured on homepage
+            </label>
+            <label className="flex items-start gap-3 text-sm text-ink cursor-pointer">
+              <input
+                type="checkbox"
+                checked={madeToOrder}
+                onChange={(e) => setMadeToOrder(e.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-ink"
+              />
+              <span>
+                Made to order
+                <span className="block text-[11px] text-muted">
+                  Stays available after purchase, or shows an enquiry button when
+                  marked Sold.
+                </span>
+              </span>
             </label>
           </section>
 

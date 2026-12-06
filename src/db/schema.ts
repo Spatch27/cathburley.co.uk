@@ -50,6 +50,7 @@ export const products = pgTable(
     images: jsonb('images').$type<string[]>().notNull().default([]),
     featured: boolean('featured').notNull().default(false),
     published: boolean('published').notNull().default(true),
+    madeToOrder: boolean('made_to_order').notNull().default(false),
     sortOrder: integer('sort_order').notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true })
       .defaultNow()

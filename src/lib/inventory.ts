@@ -108,102 +108,173 @@ export async function getProductByIdAdmin(
   return row ? normalizeProductVariants(row) : null
 }
 
+export interface CheckoutRequestItem {
+  variantId: string
+  customOption?: string
+}
+
 export interface ReservedLineItem {
   variantId: string
   productId: string
   productTitle: string
   productSlug: string
   variantLabel: string
+  customOption?: string
+  madeToOrder: boolean
   pricePence: number
   imageUrl: string | null
 }
 
+function formatLineVariantLabel(
+  baseLabel: string,
+  customOption?: string
+): string {
+  const cleanedCustom = customOption?.trim()
+  if (!cleanedCustom) return baseLabel
+  if (!baseLabel || baseLabel === 'Standard' || baseLabel === 'One of a Kind') {
+    return cleanedCustom
+  }
+  return `${baseLabel} · ${cleanedCustom}`
+}
+
 export async function reserveVariantsForCheckout(
-  variantIds: string[]
+  requestedItems: CheckoutRequestItem[]
 ): Promise<
   | { ok: true; token: string; expiresAt: Date; items: ReservedLineItem[] }
   | { ok: false; error: string; unavailableIds: string[] }
 > {
-  const uniqueIds = Array.from(new Set(variantIds))
-  if (uniqueIds.length === 0) {
+  if (requestedItems.length === 0) {
     return { ok: false, error: 'Your bag is empty.', unavailableIds: [] }
   }
 
   const db = getDb()
+  const uniqueVariantIds = Array.from(
+    new Set(requestedItems.map((item) => item.variantId))
+  )
+
+  const fetchedVariants = await db.query.variants.findMany({
+    where: inArray(variants.id, uniqueVariantIds),
+    with: { product: true },
+  })
+  const variantMap = new Map(fetchedVariants.map((v) => [v.id, v]))
+
+  // Verify every requested variant exists
+  const missingIds = uniqueVariantIds.filter((id) => !variantMap.has(id))
+  if (missingIds.length > 0) {
+    return {
+      ok: false,
+      error: 'One or more pieces in your bag are no longer available.',
+      unavailableIds: missingIds,
+    }
+  }
+
+  // Verify made-to-order items are currently marked available (not sold/enquiry-only)
+  const unavailableMadeToOrderIds = uniqueVariantIds.filter((id) => {
+    const v = variantMap.get(id)!
+    return v.product.madeToOrder && v.status !== 'available'
+  })
+  if (unavailableMadeToOrderIds.length > 0) {
+    const names = unavailableMadeToOrderIds
+      .map((id) => {
+        const v = variantMap.get(id)!
+        return v.product.title
+      })
+      .join(', ')
+    return {
+      ok: false,
+      error: `Sorry, ${names} is currently sold. Please email Cath to enquire about having one made to order.`,
+      unavailableIds: unavailableMadeToOrderIds,
+    }
+  }
+
+  // Standard (stock = 1) variants must be atomically reserved
+  const standardVariantIds = uniqueVariantIds.filter(
+    (id) => !variantMap.get(id)!.product.madeToOrder
+  )
+
   const token = `pending_${crypto.randomUUID()}`
   const now = new Date()
   const expiresAt = new Date(now.getTime() + RESERVATION_MINUTES * 60 * 1000)
 
-  // Atomically claim all requested variants that are available or whose reservation expired
-  const claimed = await db
-    .update(variants)
-    .set({
-      status: 'reserved',
-      reservedUntil: expiresAt,
-      reservedSessionId: token,
-      updatedAt: now,
-    })
-    .where(
-      and(
-        inArray(variants.id, uniqueIds),
-        or(
-          eq(variants.status, 'available'),
-          and(eq(variants.status, 'reserved'), lt(variants.reservedUntil, now))
+  if (standardVariantIds.length > 0) {
+    const claimed = await db
+      .update(variants)
+      .set({
+        status: 'reserved',
+        reservedUntil: expiresAt,
+        reservedSessionId: token,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          inArray(variants.id, standardVariantIds),
+          or(
+            eq(variants.status, 'available'),
+            and(eq(variants.status, 'reserved'), lt(variants.reservedUntil, now))
+          )
         )
       )
-    )
-    .returning()
+      .returning()
 
-  if (claimed.length !== uniqueIds.length) {
-    // Roll back any partial claims immediately
-    if (claimed.length > 0) {
-      await db
-        .update(variants)
-        .set({
-          status: 'available',
-          reservedUntil: null,
-          reservedSessionId: null,
-          updatedAt: new Date(),
+    if (claimed.length !== standardVariantIds.length) {
+      // Roll back any partial claims immediately
+      if (claimed.length > 0) {
+        await db
+          .update(variants)
+          .set({
+            status: 'available',
+            reservedUntil: null,
+            reservedSessionId: null,
+            updatedAt: new Date(),
+          })
+          .where(eq(variants.reservedSessionId, token))
+      }
+
+      const claimedSet = new Set(claimed.map((v) => v.id))
+      const unavailableIds = standardVariantIds.filter(
+        (id) => !claimedSet.has(id)
+      )
+
+      const names = unavailableIds
+        .map((id) => {
+          const r = variantMap.get(id)
+          return r ? `${r.product.title} (${r.label})` : ''
         })
-        .where(eq(variants.reservedSessionId, token))
-    }
+        .filter(Boolean)
+        .join(', ')
 
-    const claimedSet = new Set(claimed.map((v) => v.id))
-    const unavailableIds = uniqueIds.filter((id) => !claimedSet.has(id))
-
-    const unavailableRows = await db.query.variants.findMany({
-      where: inArray(variants.id, unavailableIds),
-      with: { product: true },
-    })
-
-    const names = unavailableRows
-      .map((r) => `${r.product.title} (${r.label})`)
-      .join(', ')
-
-    return {
-      ok: false,
-      error: names
-        ? `Sorry, ${names} is no longer available.`
-        : 'One or more pieces in your bag are no longer available.',
-      unavailableIds,
+      return {
+        ok: false,
+        error: names
+          ? `Sorry, ${names} is no longer available.`
+          : 'One or more pieces in your bag are no longer available.',
+        unavailableIds,
+      }
     }
   }
 
-  // Fetch product details for claimed variants
-  const claimedWithProduct = await db.query.variants.findMany({
-    where: inArray(variants.id, uniqueIds),
-    with: { product: true },
-  })
-
-  const items: ReservedLineItem[] = claimedWithProduct.map((v) => ({
-    variantId: v.id,
-    productId: v.product.id,
-    productTitle: v.product.title,
-    productSlug: v.product.slug,
-    variantLabel: v.label,
-    pricePence: v.pricePence ?? v.product.pricePence,
-    imageUrl: v.imageUrl ?? v.product.images[0] ?? null,
-  }))
+  // Build line items in request order (deduplicate standard items by variantId, allow multiple made-to-order lines)
+  const seenStandard = new Set<string>()
+  const items: ReservedLineItem[] = []
+  for (const reqItem of requestedItems) {
+    const v = variantMap.get(reqItem.variantId)!
+    if (!v.product.madeToOrder) {
+      if (seenStandard.has(v.id)) continue
+      seenStandard.add(v.id)
+    }
+    const customOption = reqItem.customOption?.trim() || undefined
+    items.push({
+      variantId: v.id,
+      productId: v.product.id,
+      productTitle: v.product.title,
+      productSlug: v.product.slug,
+      variantLabel: formatLineVariantLabel(v.label, customOption),
+      customOption,
+      madeToOrder: v.product.madeToOrder,
+      pricePence: v.pricePence ?? v.product.pricePence,
+      imageUrl: v.imageUrl ?? v.product.images[0] ?? null,
+    })
+  }
 
   return { ok: true, token, expiresAt, items }
 }
@@ -264,14 +335,46 @@ export async function fulfillCheckoutSession(
     return existing
   }
 
+  let orderLines: Array<{ v: string; c?: string }> = []
+  if (session.metadata?.orderLines) {
+    try {
+      const parsed = JSON.parse(session.metadata.orderLines)
+      if (Array.isArray(parsed)) {
+        orderLines = parsed.filter(
+          (entry): entry is { v: string; c?: string } =>
+            Boolean(entry && typeof entry.v === 'string')
+        )
+      }
+    } catch {
+      // Fall back to variantIds below
+    }
+  }
+
   const variantIdsRaw = session.metadata?.variantIds || ''
-  const variantIds = variantIdsRaw
+  const fallbackVariantIds = variantIdsRaw
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean)
 
-  // Mark variants permanently sold
-  if (variantIds.length > 0) {
+  if (orderLines.length === 0 && fallbackVariantIds.length > 0) {
+    orderLines = fallbackVariantIds.map((v) => ({ v }))
+  }
+
+  const uniqueVariantIds = Array.from(new Set(orderLines.map((l) => l.v)))
+  const purchasedVariants =
+    uniqueVariantIds.length > 0
+      ? await db.query.variants.findMany({
+          where: inArray(variants.id, uniqueVariantIds),
+          with: { product: true },
+        })
+      : []
+
+  // Mark ONLY standard (non-made-to-order) variants permanently sold
+  const stockVariantIdsToSell = purchasedVariants
+    .filter((v) => !v.product.madeToOrder)
+    .map((v) => v.id)
+
+  if (stockVariantIdsToSell.length > 0) {
     await db
       .update(variants)
       .set({
@@ -280,8 +383,8 @@ export async function fulfillCheckoutSession(
         reservedSessionId: session.id,
         updatedAt: new Date(),
       })
-      .where(inArray(variants.id, variantIds))
-  } else {
+      .where(inArray(variants.id, stockVariantIdsToSell))
+  } else if (uniqueVariantIds.length === 0) {
     await db
       .update(variants)
       .set({
@@ -348,27 +451,26 @@ export async function fulfillCheckoutSession(
     })
   }
 
-  // Snapshot order items from variants
-  const purchasedVariants =
-    variantIds.length > 0
-      ? await db.query.variants.findMany({
-          where: inArray(variants.id, variantIds),
-          with: { product: true },
-        })
-      : []
-
-  if (purchasedVariants.length > 0) {
-    await db.insert(orderItems).values(
-      purchasedVariants.map((v) => ({
+  // Snapshot order items from variants + any custom made-to-order selections
+  const variantMap = new Map(purchasedVariants.map((v) => [v.id, v]))
+  const lineSnapshots = orderLines
+    .map((line) => {
+      const v = variantMap.get(line.v)
+      if (!v) return null
+      return {
         orderId: createdOrder.id,
         productId: v.product.id,
         variantId: v.id,
         productTitle: v.product.title,
-        variantLabel: v.label,
+        variantLabel: formatLineVariantLabel(v.label, line.c),
         pricePence: v.pricePence ?? v.product.pricePence,
         imageUrl: v.imageUrl ?? v.product.images[0] ?? null,
-      }))
-    )
+      }
+    })
+    .filter((row): row is NonNullable<typeof row> => row !== null)
+
+  if (lineSnapshots.length > 0) {
+    await db.insert(orderItems).values(lineSnapshots)
   }
 
   return db.query.orders.findFirst({

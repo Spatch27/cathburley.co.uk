@@ -35,6 +35,7 @@ const updateProductSchema = z.object({
   images: z.array(z.string()).optional(),
   featured: z.boolean().optional(),
   published: z.boolean().optional(),
+  madeToOrder: z.boolean().optional(),
   sortOrder: z.number().int().optional(),
   variants: z.array(variantInputSchema).min(1).optional(),
 })
@@ -106,6 +107,9 @@ export async function PATCH(
         ...(data.images !== undefined ? { images: data.images } : {}),
         ...(data.featured !== undefined ? { featured: data.featured } : {}),
         ...(data.published !== undefined ? { published: data.published } : {}),
+        ...(data.madeToOrder !== undefined
+          ? { madeToOrder: data.madeToOrder }
+          : {}),
         ...(data.sortOrder !== undefined ? { sortOrder: data.sortOrder } : {}),
         updatedAt: new Date(),
       })

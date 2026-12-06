@@ -90,7 +90,7 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Collection Grid */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 pb-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone pb-6">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
@@ -120,19 +120,6 @@ export default async function HomePage() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* Studio Hallmark Showcase */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-24">
-        <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden bg-linen border border-stone/70">
-          <Image
-            src="/images/studio-hallmark.jpg"
-            alt="Hand-forged sterling silver link bracelet with Cath Burley CB hallmark tag"
-            fill
-            sizes="(max-width: 1280px) 100vw, 1152px"
-            className="object-cover object-center"
-          />
-        </div>
       </section>
     </div>
   )

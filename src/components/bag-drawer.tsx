@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Lock, Trash2, X } from 'lucide-react'
-import { useBag } from '@/components/bag-provider'
+import { getBagItemKey, useBag } from '@/components/bag-provider'
 import {
   formatGBP,
   FREE_SHIPPING_THRESHOLD_PENCE,
@@ -50,7 +50,10 @@ export function BagDrawer() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          variantIds: items.map((i) => i.variantId),
+          items: items.map((i) => ({
+            variantId: i.variantId,
+            ...(i.customOption ? { customOption: i.customOption } : {}),
+          })),
         }),
       })
 
@@ -168,56 +171,64 @@ export function BagDrawer() {
             </div>
           ) : (
             <ul className="divide-y divide-stone/80">
-              {items.map((item) => (
-                <li key={item.variantId} className="flex gap-4 py-5 first:pt-0">
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-linen border border-stone/60">
-                    {item.imageUrl ? (
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.productTitle}
-                        fill
-                        sizes="80px"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-[10px] uppercase tracking-widest text-muted">
-                        Piece
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <Link
-                          href={`/shop/${item.productSlug}`}
-                          onClick={closeBag}
-                          className="font-serif text-lg leading-snug text-ink hover:text-brass transition-colors"
-                        >
-                          {item.productTitle}
-                        </Link>
-                        {item.variantLabel &&
-                          item.variantLabel !== 'Standard' &&
-                          item.variantLabel !== 'One of a Kind' && (
-                            <p className="mt-0.5 text-xs text-muted">
-                              {item.variantLabel}
+              {items.map((item) => {
+                const itemKey = getBagItemKey(item)
+                return (
+                  <li key={itemKey} className="flex gap-4 py-5 first:pt-0">
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-linen border border-stone/60">
+                      {item.imageUrl ? (
+                        <Image
+                          src={item.imageUrl}
+                          alt={item.productTitle}
+                          fill
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-[10px] uppercase tracking-widest text-muted">
+                          Piece
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <Link
+                            href={`/shop/${item.productSlug}`}
+                            onClick={closeBag}
+                            className="font-serif text-lg leading-snug text-ink hover:text-brass transition-colors"
+                          >
+                            {item.productTitle}
+                          </Link>
+                          {item.variantLabel &&
+                            item.variantLabel !== 'Standard' &&
+                            item.variantLabel !== 'One of a Kind' && (
+                              <p className="mt-0.5 text-xs text-muted">
+                                {item.variantLabel}
+                              </p>
+                            )}
+                          {item.madeToOrder && (
+                            <p className="mt-0.5 text-[11px] text-brass">
+                              Made to order
                             </p>
                           )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(itemKey)}
+                          className="p-1 text-muted hover:text-red-700 transition-colors cursor-pointer"
+                          aria-label={`Remove ${item.productTitle}`}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => removeItem(item.variantId)}
-                        className="p-1 text-muted hover:text-red-700 transition-colors cursor-pointer"
-                        aria-label={`Remove ${item.productTitle}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <p className="text-sm font-medium text-ink">
+                        {formatGBP(item.pricePence)}
+                      </p>
                     </div>
-                    <p className="text-sm font-medium text-ink">
-                      {formatGBP(item.pricePence)}
-                    </p>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                )
+              })}
             </ul>
           )}
         </div>

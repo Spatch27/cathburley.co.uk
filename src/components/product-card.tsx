@@ -23,10 +23,14 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
     minPrice !== maxPrice ? `From ${formatGBP(minPrice)}` : formatGBP(minPrice)
 
   const badgeText = isSoldOut
-    ? 'Sold'
-    : totalVariants > 1
-      ? `${availableCount} of ${totalVariants} available`
-      : null
+    ? product.madeToOrder
+      ? 'Sold · Made to Order'
+      : 'Sold'
+    : product.madeToOrder
+      ? 'Made to Order'
+      : totalVariants > 1
+        ? `${availableCount} of ${totalVariants} available`
+        : null
 
   return (
     <Link href={`/shop/${product.slug}`} className="group block">

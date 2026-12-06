@@ -34,6 +34,7 @@ const createProductSchema = z.object({
   images: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
   published: z.boolean().default(true),
+  madeToOrder: z.boolean().default(false),
   sortOrder: z.number().int().default(0),
   variants: z.array(variantInputSchema).min(1),
 })
@@ -85,6 +86,7 @@ export async function POST(req: Request) {
         images: data.images,
         featured: data.featured,
         published: data.published,
+        madeToOrder: data.madeToOrder,
         sortOrder: data.sortOrder,
       })
       .returning()

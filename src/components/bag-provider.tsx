@@ -15,8 +15,19 @@ export interface BagItem {
   productSlug: string
   productTitle: string
   variantLabel: string
+  customOption?: string
+  madeToOrder?: boolean
   pricePence: number
   imageUrl: string | null
+}
+
+export function getBagItemKey(item: {
+  variantId: string
+  customOption?: string
+}): string {
+  return item.customOption
+    ? `${item.variantId}::${item.customOption}`
+    : item.variantId
 }
 
 interface BagContextValue {
@@ -25,10 +36,10 @@ interface BagContextValue {
   openBag: () => void
   closeBag: () => void
   addItem: (item: BagItem) => void
-  removeItem: (variantId: string) => void
+  removeItem: (itemKey: string) => void
   removeItems: (variantIds: string[]) => void
   clearBag: () => void
-  hasVariant: (variantId: string) => boolean
+  hasVariant: (variantId: string, customOption?: string) => boolean
   subtotalPence: number
 }
 
@@ -70,8 +81,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const closeBag = useCallback(() => setIsOpen(false), [])
 
   const addItem = useCallback((item: BagItem) => {
+    const key = getBagItemKey(item)
     setItems((prev) => {
-      if (prev.some((i) => i.variantId === item.variantId)) {
+      if (prev.some((i) => getBagItemKey(i) === key)) {
         return prev
       }
       return [...prev, item]
@@ -79,8 +91,10 @@ export function BagProvider({ children }: { children: ReactNode }) {
     setIsOpen(true)
   }, [])
 
-  const removeItem = useCallback((variantId: string) => {
-    setItems((prev) => prev.filter((i) => i.variantId !== variantId))
+  const removeItem = useCallback((itemKey: string) => {
+    setItems((prev) =>
+      prev.filter((i) => getBagItemKey(i) !== itemKey && i.variantId !== itemKey)
+    )
   }, [])
 
   const removeItems = useCallback((variantIds: string[]) => {
@@ -93,7 +107,10 @@ export function BagProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const hasVariant = useCallback(
-    (variantId: string) => items.some((i) => i.variantId === variantId),
+    (variantId: string, customOption?: string) => {
+      const targetKey = getBagItemKey({ variantId, customOption })
+      return items.some((i) => getBagItemKey(i) === targetKey)
+    },
     [items]
   )
 
