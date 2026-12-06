@@ -433,15 +433,15 @@ export function ProductDetailClient({
                 Enquire to Order
               </a>
               <p className="text-center text-xs text-muted">
-                This piece is currently sold, but Cath can make one to order in
-                East Devon. Email{' '}
+                This piece has now been sold, but if you&apos;d like me to make
+                one just like it, please{' '}
                 <a
                   href={enquiryHref}
                   className="link-editorial text-ink hover:text-brass"
                 >
-                  cathburley@live.co.uk
-                </a>{' '}
-                to enquire.
+                  contact me here
+                </a>
+                .
               </p>
             </div>
           ) : (
