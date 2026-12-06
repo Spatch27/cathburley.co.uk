@@ -25,6 +25,30 @@ export const metadata: Metadata = {
   description:
     'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon by Cath Burley.',
   metadataBase: new URL('https://cathburley.co.uk'),
+  openGraph: {
+    type: 'website',
+    locale: 'en_GB',
+    url: 'https://cathburley.co.uk',
+    siteName: 'Cath Burley Jewellery',
+    title: 'Cath Burley Jewellery — Silver and Gold Jewellery',
+    description:
+      'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon.',
+    images: [
+      {
+        url: '/images/hero-necklaces.jpg',
+        width: 1800,
+        height: 1200,
+        alt: 'Handmade 24ct gold-plated necklaces by Cath Burley Jewellery',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Cath Burley Jewellery — Silver and Gold Jewellery',
+    description:
+      'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon.',
+    images: ['/images/hero-necklaces.jpg'],
+  },
 }
 
 export default function RootLayout({

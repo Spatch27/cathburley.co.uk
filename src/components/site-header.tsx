@@ -149,7 +149,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-stone/80 bg-ivory/95 backdrop-blur-md">
       <div className="bg-ink text-ivory text-center text-[11px] tracking-[0.18em] uppercase py-2 px-4">
-        Handmade in East Devon · Complimentary UK Royal Mail delivery over £75
+        Handmade in East Devon · Free UK Royal Mail delivery over £75
       </div>
 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">

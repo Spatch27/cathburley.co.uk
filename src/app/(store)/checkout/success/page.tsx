@@ -53,7 +53,7 @@ export default async function CheckoutSuccessPage({
         </div>
 
         <h1 className="mt-4 font-serif text-4xl text-ink">
-          {order ? 'Your piece is officially yours' : 'Order Received'}
+          {order ? 'Thank you — your order is confirmed' : 'Order Received'}
         </h1>
 
         {errorMessage && (
@@ -82,7 +82,7 @@ export default async function CheckoutSuccessPage({
             {order.items.length > 0 && (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-                  Pieces Ordered
+                  Your Order
                 </p>
                 <ul className="mt-3 divide-y divide-stone/70">
                   {order.items.map((item) => (
@@ -94,9 +94,13 @@ export default async function CheckoutSuccessPage({
                         <p className="font-serif text-lg text-ink">
                           {item.productTitle}
                         </p>
-                        <p className="text-xs text-muted">
-                          {item.variantLabel}
-                        </p>
+                        {item.variantLabel &&
+                          item.variantLabel !== 'Standard' &&
+                          item.variantLabel !== 'One of a Kind' && (
+                            <p className="text-xs text-muted">
+                              {item.variantLabel}
+                            </p>
+                          )}
                       </div>
                       <p className="font-medium text-ink">
                         {formatGBP(item.pricePence)}
@@ -150,13 +154,22 @@ export default async function CheckoutSuccessPage({
           </div>
         )}
 
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/shop"
-            className="inline-block bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark transition-colors"
+            className="btn-primary inline-block bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark"
           >
             Continue Browsing
           </Link>
+          <p className="text-xs text-muted">
+            Questions? Email{' '}
+            <a
+              href="mailto:cathburley@live.co.uk"
+              className="link-editorial text-ink hover:text-brass"
+            >
+              cathburley@live.co.uk
+            </a>
+          </p>
         </div>
       </div>
     </div>

@@ -1,8 +1,18 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Check, Package, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react'
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Package,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  X,
+  ZoomIn,
+} from 'lucide-react'
 import { useBag } from '@/components/bag-provider'
 import {
   formatGBP,
@@ -29,6 +39,7 @@ export function ProductDetailClient({
   const [activeImage, setActiveImage] = useState<string>(
     product.images[0] || firstAvailable?.imageUrl || ''
   )
+  const [lightboxOpen, setLightboxOpen] = useState(false)
 
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? firstAvailable
@@ -44,6 +55,33 @@ export function ProductDetailClient({
 
   const displayImage =
     activeImage || selectedVariant?.imageUrl || galleryImages[0] || null
+  const activeIndex = displayImage ? galleryImages.indexOf(displayImage) : 0
+
+  useEffect(() => {
+    if (!lightboxOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false)
+      } else if (e.key === 'ArrowRight' && galleryImages.length > 1) {
+        setActiveImage(
+          galleryImages[(activeIndex + 1) % galleryImages.length]
+        )
+      } else if (e.key === 'ArrowLeft' && galleryImages.length > 1) {
+        setActiveImage(
+          galleryImages[
+            (activeIndex - 1 + galleryImages.length) % galleryImages.length
+          ]
+        )
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [lightboxOpen, activeIndex, galleryImages])
   const displayPrice = selectedVariant?.pricePence ?? product.pricePence
 
   const isCompactTileGrid =
@@ -87,17 +125,28 @@ export function ProductDetailClient({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
       {/* Gallery */}
       <div className="lg:col-span-7 space-y-4">
-        <div className="relative aspect-square overflow-hidden bg-linen border border-stone/70">
+        <div className="group relative aspect-square overflow-hidden bg-linen border border-stone/70">
           {displayImage ? (
-            <Image
-              key={displayImage}
-              src={displayImage}
-              alt={product.title}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover animate-atelier-fade"
-            />
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              className="relative block h-full w-full cursor-zoom-in"
+              aria-label={`Zoom in on ${product.title}`}
+            >
+              <Image
+                key={displayImage}
+                src={displayImage}
+                alt={product.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover animate-atelier-fade"
+              />
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-ivory/90 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.14em] uppercase text-ink border border-stone/70 backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <ZoomIn className="h-3.5 w-3.5 stroke-[1.5]" />
+                Zoom
+              </span>
+            </button>
           ) : (
             <div className="flex h-full w-full items-center justify-center font-serif text-2xl text-muted">
               Cath Burley Jewellery
@@ -155,7 +204,7 @@ export function ProductDetailClient({
           <div className="py-6 border-b border-stone">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold tracking-[0.16em] uppercase text-ink">
-                Select {isCompactTileGrid ? 'Letter' : 'Piece'}
+                Choose {isCompactTileGrid ? 'Letter' : 'Option'}
               </p>
               {selectedVariant && (
                 <p className="text-xs text-muted">
@@ -168,9 +217,9 @@ export function ProductDetailClient({
                     }
                   >
                     {selectedVariant.status === 'available'
-                      ? 'Available (1 of 1)'
+                      ? 'Available'
                       : selectedVariant.status === 'reserved'
-                        ? 'In another checkout'
+                        ? 'Reserved'
                         : 'Sold'}
                   </span>
                 </p>
@@ -303,7 +352,7 @@ export function ProductDetailClient({
             {selectedVariant?.sku && (
               <div className="grid grid-cols-3 gap-2">
                 <dt className="uppercase tracking-[0.14em] text-ink font-medium">
-                  Reference
+                  Code
                 </dt>
                 <dd className="col-span-2 font-mono text-[11px] text-muted">
                   {selectedVariant.sku}
@@ -332,6 +381,80 @@ export function ProductDetailClient({
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Photo Lightbox */}
+      {lightboxOpen && displayImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${product.title} photo zoom`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 sm:p-8 backdrop-blur-sm animate-atelier-fade"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 flex h-10 w-10 items-center justify-center text-ivory/80 hover:text-ivory transition-colors cursor-pointer"
+            aria-label="Close zoom"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          {galleryImages.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setActiveImage(
+                    galleryImages[
+                      (activeIndex - 1 + galleryImages.length) %
+                        galleryImages.length
+                    ]
+                  )
+                }}
+                className="absolute left-3 sm:left-6 flex h-11 w-11 items-center justify-center bg-ivory/10 text-ivory hover:bg-ivory/20 transition-colors cursor-pointer"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setActiveImage(
+                    galleryImages[(activeIndex + 1) % galleryImages.length]
+                  )
+                }}
+                className="absolute right-3 sm:right-6 flex h-11 w-11 items-center justify-center bg-ivory/10 text-ivory hover:bg-ivory/20 transition-colors cursor-pointer"
+                aria-label="Next photo"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
+
+          <div
+            className="relative w-full max-w-2xl aspect-square overflow-hidden bg-ivory shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              key={displayImage}
+              src={displayImage}
+              alt={product.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 672px"
+              className="object-contain animate-atelier-fade"
+            />
+          </div>
+
+          {galleryImages.length > 1 && (
+            <p className="absolute bottom-5 text-xs tracking-[0.18em] uppercase text-ivory/75">
+              {activeIndex + 1} / {galleryImages.length}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   )
 }

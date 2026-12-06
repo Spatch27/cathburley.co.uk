@@ -114,9 +114,27 @@ export async function generateMetadata({
   const { slug } = await params
   const product = await getProductBySlug(slug)
   if (!product) return { title: 'Piece Not Found' }
+  const description = product.description.slice(0, 155) || product.subtitle
+  const ogImage = product.images[0]
   return {
     title: product.title,
-    description: product.subtitle || product.description.slice(0, 155),
+    description,
+    openGraph: {
+      title: `${product.title} · Cath Burley Jewellery`,
+      description,
+      url: `https://cathburley.co.uk/shop/${product.slug}`,
+      ...(ogImage
+        ? {
+            images: [{ url: ogImage, width: 1200, height: 1200, alt: product.title }],
+          }
+        : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.title} · Cath Burley Jewellery`,
+      description,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
   }
 }
 
@@ -150,7 +168,7 @@ export default async function ProductPage({
 
       {related.length > 0 && (
         <section className="mt-24 pt-14 border-t border-stone">
-          <h2 className="font-serif text-3xl text-ink">More from the Studio</h2>
+          <h2 className="font-serif text-3xl text-ink">You May Also Like</h2>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />

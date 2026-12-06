@@ -313,7 +313,7 @@ export async function fulfillCheckoutSession(
 
   const shippingMethod =
     shippingPence === 0
-      ? 'Complimentary Royal Mail Tracked 48'
+      ? 'Free Royal Mail Tracked 48'
       : shippingPence >= 800
         ? 'Royal Mail Special Delivery Guaranteed'
         : 'Royal Mail Tracked 48'

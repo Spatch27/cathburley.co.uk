@@ -122,7 +122,7 @@ export function BagDrawer() {
                 <span>
                   You&apos;ve unlocked{' '}
                   <strong className="font-semibold">
-                    complimentary Royal Mail Tracked 48
+                    free Royal Mail Tracked 48 delivery
                   </strong>
                 </span>
               ) : (
@@ -131,7 +131,7 @@ export function BagDrawer() {
                   <strong className="font-semibold">
                     {formatGBP(remainingForFree)}
                   </strong>{' '}
-                  more for complimentary UK delivery
+                  more for free UK delivery
                 </span>
               )}
             </p>

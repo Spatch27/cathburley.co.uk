@@ -1,4 +1,6 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import { ExternalLink, Instagram, Mail, MapPin } from 'lucide-react'
 import {
   formatGBP,
   FREE_SHIPPING_THRESHOLD_PENCE,
@@ -7,57 +9,117 @@ import {
 } from '@/lib/format'
 
 export const metadata = {
-  title: 'Studio, Delivery & Care',
+  title: 'About, Delivery & Care',
 }
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 space-y-16">
-      <section>
-        <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
-          The Maker
-        </p>
-        <h1 className="mt-3 font-serif text-4xl sm:text-5xl text-ink">
-          Cath Burley Jewellery
-        </h1>
-        <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
-          <p>
-            I work with silver, brass and 24ct gold plate, all individually made
-            in my workshop in beautiful East Devon.
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 space-y-16">
+      {/* Intro & Portrait */}
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+        <div className="md:col-span-7">
+          <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
+            The Maker
           </p>
+          <h1 className="mt-3 font-serif text-4xl sm:text-5xl text-ink">
+            Cath Burley Jewellery
+          </h1>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
+            <p>
+              I work with silver, brass and 24ct gold plate, all individually
+              made in my workshop in beautiful East Devon.
+            </p>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-6 text-sm text-ink">
+            <a
+              href="mailto:cathburley@live.co.uk"
+              className="link-editorial inline-flex items-center gap-2 hover:text-brass"
+            >
+              <Mail className="h-4 w-4 text-brass stroke-[1.5]" />
+              cathburley@live.co.uk
+            </a>
+            <a
+              href="https://instagram.com/cathburleyjewellery"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-editorial inline-flex items-center gap-2 hover:text-brass"
+            >
+              <Instagram className="h-4 w-4 text-brass stroke-[1.5]" />
+              @cathburleyjewellery
+            </a>
+          </div>
         </div>
+
+        <div className="md:col-span-5">
+          <div className="relative aspect-[5/6] overflow-hidden bg-linen border border-stone/70">
+            <Image
+              src="/images/about-cath-portrait.jpg"
+              alt="Cath Burley smiling and wearing her handmade silver bracelets"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 380px"
+              className="object-cover object-top"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* East Devon Coastal Photo */}
+      <section>
+        <figure>
+          <div className="relative aspect-[3/2] overflow-hidden bg-linen border border-stone/70">
+            <Image
+              src="/images/about-east-devon-beach.jpg"
+              alt="Cath Burley and her dog on the pebble beach at Budleigh Salterton in East Devon"
+              fill
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-3 text-xs tracking-[0.12em] uppercase text-muted">
+            East Devon coast · Budleigh Salterton
+          </figcaption>
+        </figure>
       </section>
 
       <section id="delivery" className="pt-12 border-t border-stone">
         <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
-          Postage &amp; Policies
+          UK Delivery &amp; Returns
         </p>
         <h2 className="mt-2 font-serif text-3xl text-ink">
-          UK Delivery &amp; Returns
+          Delivery &amp; Returns
         </h2>
         <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
           <p>
-            All available pieces are ready to post and dispatched within 2–3
-            working days in a cotton-lined presentation box:
+            All available pieces are ready to post and sent within 2–3 working
+            days in a presentation box:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
               <strong className="text-ink">Royal Mail Tracked 48:</strong>{' '}
-              {formatGBP(ROYAL_MAIL_TRACKED_48_PENCE)} (complimentary on orders
-              over {formatGBP(FREE_SHIPPING_THRESHOLD_PENCE)}).
+              {formatGBP(ROYAL_MAIL_TRACKED_48_PENCE)} (free on orders over{' '}
+              {formatGBP(FREE_SHIPPING_THRESHOLD_PENCE)}).
             </li>
             <li>
               <strong className="text-ink">
                 Royal Mail Special Delivery Guaranteed (Insured):
               </strong>{' '}
               {formatGBP(ROYAL_MAIL_SPECIAL_DELIVERY_PENCE)} — next-working-day
-              tracked and fully insured delivery once dispatched.
+              tracked and fully insured delivery once posted.
             </li>
           </ul>
           <p>
             If you change your mind, unworn pieces (excluding pierced earrings
             for hygiene reasons) may be returned within 14 days of delivery in
-            their original packaging. Please email us before posting a return.
+            their original packaging. Please email{' '}
+            <a
+              href="mailto:cathburley@live.co.uk"
+              className="link-editorial text-ink hover:text-brass"
+            >
+              cathburley@live.co.uk
+            </a>{' '}
+            before posting a return.
           </p>
         </div>
       </section>
@@ -85,12 +147,80 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="contact" className="pt-12 border-t border-stone">
+        <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
+          Get in Touch &amp; Stockist
+        </p>
+        <h2 className="mt-2 font-serif text-3xl text-ink">
+          Contact &amp; Stockist
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-muted">
+          If you have a question about a piece, sizing, or an order, please get
+          in touch directly — or browse a selection of Cath&apos;s jewellery in
+          person in Budleigh Salterton.
+        </p>
+        <div className="mt-5 flex flex-col gap-3 text-sm text-ink">
+          <a
+            href="mailto:cathburley@live.co.uk"
+            className="link-editorial w-fit inline-flex items-center gap-2 hover:text-brass"
+          >
+            <Mail className="h-4 w-4 text-brass stroke-[1.5]" />
+            cathburley@live.co.uk
+          </a>
+          <a
+            href="https://instagram.com/cathburleyjewellery"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-editorial w-fit inline-flex items-center gap-2 hover:text-brass"
+          >
+            <Instagram className="h-4 w-4 text-brass stroke-[1.5]" />
+            @cathburleyjewellery
+          </a>
+          <a
+            href="https://www.the-treasury.co.uk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-editorial w-fit inline-flex items-center gap-2 hover:text-brass"
+          >
+            <MapPin className="h-4 w-4 text-brass stroke-[1.5]" />
+            Also available at The Treasury, Budleigh Salterton
+            <ExternalLink className="h-3.5 w-3.5 text-muted" />
+          </a>
+        </div>
+      </section>
+
+      <section id="privacy" className="pt-12 border-t border-stone">
+        <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
+          Your Data
+        </p>
+        <h2 className="mt-2 font-serif text-3xl text-ink">Privacy Notice</h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+          <p>
+            Payments are processed securely by Stripe — Cath Burley Jewellery
+            never sees or stores your card details.
+          </p>
+          <p>
+            Your name, email address, phone number, and delivery address are
+            only used to confirm and post your order, or to reply if you email
+            us. Your details are never sold or shared for marketing. You can
+            email{' '}
+            <a
+              href="mailto:cathburley@live.co.uk"
+              className="link-editorial text-ink hover:text-brass"
+            >
+              cathburley@live.co.uk
+            </a>{' '}
+            at any time to request access to or deletion of your order details.
+          </p>
+        </div>
+      </section>
+
       <div className="pt-8 border-t border-stone">
         <Link
           href="/shop"
           className="btn-primary inline-block bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark"
         >
-          Browse Available Pieces
+          Browse Jewellery
         </Link>
       </div>
     </div>

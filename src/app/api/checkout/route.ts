@@ -86,7 +86,7 @@ export async function POST(req: Request) {
               currency: 'gbp',
             },
             display_name: qualifiesForFreeShipping
-              ? 'Complimentary Royal Mail Tracked 48'
+              ? 'Free Royal Mail Tracked 48'
               : 'Royal Mail Tracked 48',
             delivery_estimate: {
               minimum: { unit: 'business_day', value: 2 },
@@ -123,7 +123,12 @@ export async function POST(req: Request) {
             currency: 'gbp',
             unit_amount: item.pricePence,
             product_data: {
-              name: `${item.productTitle} — ${item.variantLabel}`,
+              name:
+                item.variantLabel &&
+                item.variantLabel !== 'Standard' &&
+                item.variantLabel !== 'One of a Kind'
+                  ? `${item.productTitle} — ${item.variantLabel}`
+                  : item.productTitle,
               description: 'Handmade jewellery by Cath Burley',
               ...(absoluteImage ? { images: [absoluteImage] } : {}),
             },

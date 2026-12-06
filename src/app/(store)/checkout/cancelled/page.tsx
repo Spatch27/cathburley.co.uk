@@ -23,14 +23,13 @@ export default async function CheckoutCancelledPage({
         No payment was taken
       </h1>
       <p className="mt-4 text-sm leading-relaxed text-muted">
-        Your reservation has been released and your selected pieces remain in
-        your bag if you&apos;d like to try again.
+        Your items are still in your bag if you&apos;d like to try again.
       </p>
 
       <div className="mt-8 flex justify-center gap-4">
         <Link
           href="/shop"
-          className="bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark transition-colors"
+          className="btn-primary bg-ink px-7 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-ivory hover:bg-brass-dark"
         >
           Return to Shop
         </Link>

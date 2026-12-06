@@ -81,8 +81,8 @@ export default async function HomePage() {
                 Tracked UK Delivery
               </p>
               <p className="mt-1 text-xs text-muted">
-                Dispatched via Royal Mail Tracked 48 (free over £75) or insured
-                Special Delivery.
+                Posted via Royal Mail Tracked 48 (free over £75) or insured Next
+                Day Special Delivery.
               </p>
             </div>
           </div>
@@ -94,24 +94,24 @@ export default async function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone pb-6">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
-              On the Bench
+              Featured
             </p>
             <h2 className="mt-2 font-serif text-4xl text-ink">
-              Current Pieces
+              Featured Pieces
             </h2>
           </div>
           <Link
             href="/shop"
             className="link-editorial group inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-ink hover:text-brass py-0.5"
           >
-            View All Pieces
+            View All Jewellery
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
           </Link>
         </div>
 
         {displayProducts.length === 0 ? (
           <p className="py-16 text-center text-sm text-muted">
-            New studio pieces are being prepared. Please check back soon.
+            New pieces are being made — check back soon.
           </p>
         ) : (
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
