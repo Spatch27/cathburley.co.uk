@@ -25,7 +25,7 @@ export default async function HomePage() {
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted">
               Handmade silver and 24ct gold-plated jewellery, all individually
-              made in my workroom in beautiful East Devon.
+              made in my workshop in beautiful East Devon.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -69,8 +69,8 @@ export default async function HomePage() {
                 Handmade in East Devon
               </p>
               <p className="mt-1 text-xs text-muted">
-                Individually made in silver, brass, and 24ct gold plate in Cath&apos;s
-                Devon workshop.
+                Individually made in silver, brass, and 24ct gold plate in my
+                East Devon workshop.
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default async function HomePage() {
 
         {displayProducts.length === 0 ? (
           <p className="py-16 text-center text-sm text-muted">
-            New pieces are being made — check back soon.
+            I&apos;m making new pieces — check back soon.
           </p>
         ) : (
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

@@ -158,8 +158,8 @@ export function BagDrawer() {
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
               <p className="font-serif text-2xl text-ink">Your bag is empty</p>
               <p className="mt-2 text-sm text-muted max-w-xs">
-                Explore current handmade silver, brass, and gold-plated pieces
-                from the workshop.
+                Explore handmade silver, brass, and gold-plated pieces from my
+                workshop.
               </p>
               <Link
                 href="/shop"

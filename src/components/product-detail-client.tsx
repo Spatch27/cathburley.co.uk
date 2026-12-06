@@ -391,8 +391,8 @@ export function ProductDetailClient({
               </p>
             ) : (
               <p className="mt-3 text-[11px] text-muted">
-                Each letter is made to order by hand in East Devon — please
-                allow a little extra time for making before posting.
+                Each letter is made to order in my workshop — please allow a
+                little extra time for me to make it before posting.
               </p>
             )}
           </div>
@@ -456,7 +456,7 @@ export function ProductDetailClient({
 
           {product.variants.length === 1 && isAvailable && !product.madeToOrder && (
             <p className="text-center text-xs text-muted">
-              Ready to post from Cath&apos;s East Devon workshop
+              Ready to post from my workshop
             </p>
           )}
         </div>
@@ -497,7 +497,7 @@ export function ProductDetailClient({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-stone/70 text-[11px]">
             <div className="flex items-start gap-2">
               <Sparkles className="h-4 w-4 text-brass shrink-0 mt-0.5" />
-              <span>Handcrafted in East Devon</span>
+              <span>Handmade in my East Devon workshop</span>
             </div>
             <div className="flex items-start gap-2">
               <Package className="h-4 w-4 text-brass shrink-0 mt-0.5" />

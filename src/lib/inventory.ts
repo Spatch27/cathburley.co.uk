@@ -182,7 +182,7 @@ export async function reserveVariantsForCheckout(
       .join(', ')
     return {
       ok: false,
-      error: `Sorry, ${names} is currently sold. Please email Cath to enquire about having one made to order.`,
+      error: `Sorry, ${names} has now been sold. Please email me if you'd like one made to order.`,
       unavailableIds: unavailableMadeToOrderIds,
     }
   }

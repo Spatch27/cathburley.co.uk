@@ -16,7 +16,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted max-w-xs">
               Handmade silver and 24ct gold-plated jewellery, all individually
-              made in my workroom in beautiful East Devon.
+              made in my workshop in beautiful East Devon.
             </p>
             <div className="mt-5 flex flex-col gap-2 text-xs text-muted">
               <a

@@ -77,7 +77,7 @@ export default async function ShopPage({
         </div>
         <p className="mt-3 max-w-2xl text-sm text-muted">
           Handmade silver, brass, and 24ct gold-plated jewellery, all
-          individually made in East Devon.
+          individually made in my East Devon workshop.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">

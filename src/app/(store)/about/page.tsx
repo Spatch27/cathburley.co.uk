@@ -156,8 +156,8 @@ export default function AboutPage() {
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-muted">
           If you have a question about a piece, sizing, or an order, please get
-          in touch directly — or browse a selection of Cath&apos;s jewellery in
-          person in Budleigh Salterton.
+          in touch — or browse a selection of my jewellery in person in Budleigh
+          Salterton.
         </p>
         <div className="mt-5 flex flex-col gap-3 text-sm text-ink">
           <a
@@ -196,13 +196,13 @@ export default function AboutPage() {
         <h2 className="mt-2 font-serif text-3xl text-ink">Privacy Notice</h2>
         <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
           <p>
-            Payments are processed securely by Stripe — Cath Burley Jewellery
-            never sees or stores your card details.
+            Payments are processed securely by Stripe — I never see or store
+            your card details.
           </p>
           <p>
             Your name, email address, phone number, and delivery address are
             only used to confirm and post your order, or to reply if you email
-            us. Your details are never sold or shared for marketing. You can
+            me. Your details are never sold or shared for marketing. You can
             email{' '}
             <a
               href="mailto:cathburley@live.co.uk"
