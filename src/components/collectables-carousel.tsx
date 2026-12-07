@@ -149,9 +149,11 @@ export function CollectablesCarousel() {
             Collectables
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Beautiful handmade animals around 17cm tall (excluding hats). Not
-            suitable for children under 14 years of age. Each one takes hours to
-            make which is why each one costs £100 to buy.{' '}
+            Beautiful handmade animals around 17cm tall (excluding hats). Made
+            from mohair, wool felt, glass eyes and polyester filling. All
+            clothes made by hand. Not suitable for children under 14 years of
+            age. Each one takes hours to make which is why each one costs £100
+            to buy.{' '}
             <a
               href={ENQUIRY_HREF}
               className="link-editorial font-medium text-ink hover:text-brass"
