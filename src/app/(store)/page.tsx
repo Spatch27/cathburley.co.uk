@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Hammer, ShieldCheck } from 'lucide-react'
 import { getPublishedProducts } from '@/lib/inventory'
 import { ProductCard } from '@/components/product-card'
+import { CollectablesCarousel } from '@/components/collectables-carousel'
 
 export const dynamic = 'force-dynamic'
 
@@ -133,7 +134,7 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Collection Grid */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 pb-24">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone pb-6">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
@@ -164,6 +165,9 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+
+      {/* Collectables Horizontal Carousel */}
+      <CollectablesCarousel />
     </div>
   )
 }
