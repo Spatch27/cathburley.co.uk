@@ -62,7 +62,8 @@ export default function AboutPage() {
               src="/images/about-cath-portrait.jpg"
               alt="Cath Burley smiling and wearing her handmade silver bracelets"
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 768px) 100vw, 380px"
               className="object-cover object-top"
             />

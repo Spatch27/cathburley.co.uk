@@ -215,6 +215,7 @@ export function SiteHeader() {
       <div
         id="mobile-nav-drawer"
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobileOpen
             ? 'grid-rows-[1fr] opacity-100 border-t border-stone/80'

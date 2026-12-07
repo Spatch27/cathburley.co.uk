@@ -82,6 +82,7 @@ export function BagDrawer() {
   return (
     <div
       aria-hidden={!isOpen}
+      inert={!isOpen}
       className={`fixed inset-0 z-50 flex justify-end transition-visibility duration-350 ${
         isOpen ? 'pointer-events-auto' : 'pointer-events-none'
       }`}

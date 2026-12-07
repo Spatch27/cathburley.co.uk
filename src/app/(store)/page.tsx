@@ -92,7 +92,8 @@ export default async function HomePage() {
                 src="/images/hero-necklaces.jpg"
                 alt="Six handmade Cath Burley 24ct gold plated necklaces suspended in a row: bird, hammered heart, twin fish with gemstone drop, hand-stamped love disc, sunburst circle, and heart cuff pendants"
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />

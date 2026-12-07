@@ -174,7 +174,8 @@ export function ProductDetailClient({
                 src={displayImage}
                 alt={product.title}
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover animate-atelier-fade"
               />
