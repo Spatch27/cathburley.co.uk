@@ -10,6 +10,7 @@ export function SiteFooter() {
           <div>
             <Link
               href="/"
+              aria-label="Cath Burley Jewellery — Home"
               className="inline-block text-ink hover:text-brass transition-colors duration-300"
             >
               <CathBurleyStacked className="h-14 w-auto" />

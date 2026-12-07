@@ -43,6 +43,7 @@ function DesktopNavLinks() {
             key={link.href}
             href={link.href}
             data-active={active ? 'true' : undefined}
+            aria-current={active ? 'page' : undefined}
             className={`link-editorial whitespace-nowrap py-1 text-xs tracking-[0.14em] uppercase ${
               active ? 'text-ink font-medium' : 'text-muted hover:text-ink'
             }`}
@@ -101,6 +102,7 @@ function MobileNavList({
               href={link.href}
               onClick={onClose}
               tabIndex={open ? 0 : -1}
+              aria-current={active ? 'page' : undefined}
               className={`group flex items-center justify-between py-3.5 text-xs tracking-[0.16em] uppercase transition-colors duration-200 ${
                 active
                   ? 'text-brass-dark font-medium'

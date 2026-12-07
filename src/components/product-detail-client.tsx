@@ -192,11 +192,13 @@ export function ProductDetailClient({
 
         {galleryImages.length > 1 && (
           <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">
-            {galleryImages.map((img) => (
+            {galleryImages.map((img, idx) => (
               <button
                 key={img}
                 type="button"
                 onClick={() => setActiveImage(img)}
+                aria-label={`View photo ${idx + 1} of ${product.title}`}
+                aria-pressed={displayImage === img}
                 className={`group relative aspect-square overflow-hidden border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                   displayImage === img
                     ? 'border-ink ring-1 ring-ink'
