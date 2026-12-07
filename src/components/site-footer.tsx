@@ -83,6 +83,14 @@ export function SiteFooter() {
                   Bracelets
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/shop?category=collectables"
+                  className="link-editorial hover:text-ink"
+                >
+                  Collectables
+                </Link>
+              </li>
             </ul>
           </div>
 

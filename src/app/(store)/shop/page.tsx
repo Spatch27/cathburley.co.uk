@@ -16,6 +16,8 @@ const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
     'Handmade 925 sterling silver link bracelets and hammered bangles individually made in East Devon by Cath Burley.',
   rings:
     'Handmade 925 sterling silver and gold-plated rings individually made in East Devon by Cath Burley.',
+  collectables:
+    'Handmade collectable animals around 17cm tall made in East Devon from mohair, wool felt, glass eyes, and hand-stitched clothes. Not suitable for children under 14.',
 }
 
 export async function generateMetadata({
@@ -148,8 +150,9 @@ export default async function ShopPage({
           </p>
         </div>
         <p className="mt-3 max-w-2xl text-sm text-muted">
-          Handmade silver, brass, and 24ct gold-plated jewellery, all
-          individually made in my East Devon workshop.
+          {activeCategory === 'collectables'
+            ? 'Beautiful handmade animals around 17cm tall (excluding hats). Made from mohair, wool felt, glass eyes and polyester filling. All clothes made by hand. Not suitable for children under 14 years of age.'
+            : 'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in my East Devon workshop.'}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">

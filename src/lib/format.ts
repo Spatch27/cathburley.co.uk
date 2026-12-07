@@ -10,6 +10,7 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   earrings: 'Earrings',
   bracelets: 'Bracelets',
   rings: 'Rings',
+  collectables: 'Collectables',
 }
 
 export function formatGBP(pence: number): string {

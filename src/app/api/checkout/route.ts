@@ -145,8 +145,8 @@ export async function POST(req: Request) {
                   ? `${item.productTitle} — ${item.variantLabel}`
                   : item.productTitle,
               description: item.madeToOrder
-                ? 'Handmade to order by Cath Burley in East Devon'
-                : 'Handmade jewellery by Cath Burley',
+                ? 'Handmade to order in East Devon by Cath Burley'
+                : 'Handmade in East Devon by Cath Burley',
               ...(absoluteImage ? { images: [absoluteImage] } : {}),
             },
           },

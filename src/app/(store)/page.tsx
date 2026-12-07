@@ -46,7 +46,10 @@ const STORE_JSON_LD = {
 }
 
 export default async function HomePage() {
-  const featured = await getPublishedProducts({ featuredOnly: true })
+  const [featured, collectables] = await Promise.all([
+    getPublishedProducts({ featuredOnly: true }),
+    getPublishedProducts({ category: 'collectables' }),
+  ])
   const displayProducts =
     featured.length > 0 ? featured : await getPublishedProducts()
 
@@ -167,7 +170,7 @@ export default async function HomePage() {
       </section>
 
       {/* Collectables Horizontal Carousel */}
-      <CollectablesCarousel />
+      <CollectablesCarousel products={collectables} />
     </div>
   )
 }

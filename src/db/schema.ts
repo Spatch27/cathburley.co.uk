@@ -15,6 +15,7 @@ export const PRODUCT_CATEGORIES = [
   'earrings',
   'bracelets',
   'rings',
+  'collectables',
 ] as const
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
