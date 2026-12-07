@@ -10,6 +10,11 @@ import {
 
 export const metadata = {
   title: 'About, Delivery & Care',
+  description:
+    'Meet Cath Burley, East Devon jewellery maker working in sterling silver, brass, and 24ct gold plate. UK Royal Mail delivery, jewellery care, stockist at The Treasury in Budleigh Salterton, and privacy info.',
+  alternates: {
+    canonical: '/about',
+  },
 }
 
 export default function AboutPage() {
@@ -211,6 +216,16 @@ export default function AboutPage() {
               cathburley@live.co.uk
             </a>{' '}
             at any time to request access to or deletion of your order details.
+          </p>
+          <p>
+            <strong className="text-ink">Cookies &amp; browser storage:</strong>{' '}
+            This website does not use advertising, analytics, or tracking
+            cookies. Your shopping bag is stored locally in your browser so your
+            chosen pieces stay in your bag as you browse. When you proceed to
+            checkout, Stripe uses strictly necessary security and
+            fraud-prevention cookies on{' '}
+            <span className="text-ink">checkout.stripe.com</span> to process
+            your payment safely.
           </p>
         </div>
       </section>

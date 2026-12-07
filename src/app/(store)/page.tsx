@@ -6,6 +6,44 @@ import { ProductCard } from '@/components/product-card'
 
 export const dynamic = 'force-dynamic'
 
+const STORE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'JewelryStore',
+      '@id': 'https://cathburley.co.uk/#store',
+      name: 'Cath Burley Jewellery',
+      url: 'https://cathburley.co.uk',
+      image: 'https://cathburley.co.uk/images/hero-necklaces.jpg',
+      description:
+        'Handmade 925 sterling silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon by Cath Burley.',
+      email: 'cathburley@live.co.uk',
+      priceRange: '££',
+      currenciesAccepted: 'GBP',
+      areaServed: {
+        '@type': 'Country',
+        name: 'United Kingdom',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'Devon',
+        addressCountry: 'GB',
+      },
+      sameAs: ['https://instagram.com/cathburleyjewellery'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://cathburley.co.uk/#website',
+      url: 'https://cathburley.co.uk',
+      name: 'Cath Burley Jewellery',
+      inLanguage: 'en-GB',
+      publisher: {
+        '@id': 'https://cathburley.co.uk/#store',
+      },
+    },
+  ],
+}
+
 export default async function HomePage() {
   const featured = await getPublishedProducts({ featuredOnly: true })
   const displayProducts =
@@ -13,6 +51,10 @@ export default async function HomePage() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STORE_JSON_LD) }}
+      />
       {/* Editorial Hero */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

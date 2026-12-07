@@ -288,7 +288,7 @@ export function ProductDetailClient({
                         active
                           ? 'border-ink bg-ink text-ivory'
                           : sold || reserved
-                            ? 'border-stone/70 bg-linen/70 text-muted/50 line-through hover:border-stone'
+                            ? 'border-stone/70 bg-linen/70 text-muted line-through hover:border-stone'
                             : 'border-stone bg-ivory text-ink hover:border-ink hover:bg-linen/60'
                       }`}
                       title={
@@ -319,7 +319,7 @@ export function ProductDetailClient({
                         active
                           ? 'border-ink bg-ink text-ivory'
                           : sold || reserved
-                            ? 'border-stone/70 bg-linen/70 text-muted/60 line-through'
+                            ? 'border-stone/70 bg-linen/70 text-muted line-through'
                             : 'border-stone bg-ivory text-ink hover:border-ink hover:bg-linen/60'
                       }`}
                     >

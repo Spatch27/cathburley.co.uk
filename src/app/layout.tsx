@@ -19,20 +19,33 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Cath Burley Jewellery — Silver and Gold Jewellery',
+    default: 'Cath Burley Jewellery — Handmade Silver & Gold Jewellery, East Devon',
     template: '%s · Cath Burley Jewellery',
   },
   description:
-    'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon by Cath Burley.',
+    'Handmade 925 sterling silver, brass, and 24ct gold-plated necklaces, earrings, and bracelets individually made in East Devon by Cath Burley. Free UK delivery over £75.',
   metadataBase: new URL('https://cathburley.co.uk'),
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_GB',
     url: 'https://cathburley.co.uk',
     siteName: 'Cath Burley Jewellery',
-    title: 'Cath Burley Jewellery — Silver and Gold Jewellery',
+    title: 'Cath Burley Jewellery — Handmade Silver & Gold Jewellery',
     description:
-      'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon.',
+      'Handmade 925 sterling silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon.',
     images: [
       {
         url: '/images/hero-necklaces.jpg',
@@ -44,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cath Burley Jewellery — Silver and Gold Jewellery',
+    title: 'Cath Burley Jewellery — Handmade Silver & Gold Jewellery',
     description:
-      'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon.',
+      'Handmade 925 sterling silver, brass, and 24ct gold-plated jewellery, all individually made in East Devon.',
     images: ['/images/hero-necklaces.jpg'],
   },
 }

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PRODUCT_CATEGORIES, type ProductCategory } from '@/db/schema'
 import { CATEGORY_LABELS } from '@/lib/format'
@@ -6,8 +7,43 @@ import { ProductCard } from '@/components/product-card'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata = {
-  title: 'Shop',
+const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
+  necklaces:
+    'Handmade 925 sterling silver and 24ct gold-plated necklaces individually made in East Devon by Cath Burley. Free UK Royal Mail delivery over £75.',
+  earrings:
+    'Handmade sterling silver, brass, and 24ct gold-plated stud, hoop, and drop earrings individually made in East Devon by Cath Burley.',
+  bracelets:
+    'Handmade 925 sterling silver link bracelets and hammered bangles individually made in East Devon by Cath Burley.',
+  rings:
+    'Handmade 925 sterling silver and gold-plated rings individually made in East Devon by Cath Burley.',
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string; sold?: string; sort?: string }>
+}): Promise<Metadata> {
+  const params = await searchParams
+  const cat = params.category
+  const isKnownCategory = Boolean(cat && cat in CATEGORY_LABELS)
+  const label = isKnownCategory
+    ? CATEGORY_LABELS[cat as ProductCategory]
+    : 'All Jewellery'
+  const canonical = isKnownCategory ? `/shop?category=${cat}` : '/shop'
+  const description = isKnownCategory
+    ? CATEGORY_DESCRIPTIONS[cat as ProductCategory]
+    : 'Shop handmade 925 sterling silver, brass, and 24ct gold-plated necklaces, earrings, and bracelets made in East Devon by Cath Burley. Free UK delivery over £75.'
+
+  return {
+    title: isKnownCategory ? `Handmade ${label}` : 'Shop All Jewellery',
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: `${label} · Cath Burley Jewellery`,
+      description,
+      url: `https://cathburley.co.uk${canonical}`,
+    },
+  }
 }
 
 type SortKey = 'featured' | 'price-asc' | 'price-desc'
@@ -58,18 +94,54 @@ export default async function ShopPage({
     return qs ? `/shop?${qs}` : '/shop'
   }
 
+  const isKnownCategory =
+    activeCategory !== 'all' && activeCategory in CATEGORY_LABELS
+  const pageHeading = isKnownCategory
+    ? CATEGORY_LABELS[activeCategory as ProductCategory]
+    : 'All Jewellery'
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://cathburley.co.uk',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Shop',
+        item: 'https://cathburley.co.uk/shop',
+      },
+      ...(isKnownCategory
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: pageHeading,
+              item: `https://cathburley.co.uk/shop?category=${activeCategory}`,
+            },
+          ]
+        : []),
+    ],
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="border-b border-stone pb-8">
         <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
           Shop
         </p>
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
           <h1 className="font-serif text-4xl sm:text-5xl text-ink">
-            {activeCategory !== 'all' &&
-            activeCategory in CATEGORY_LABELS
-              ? CATEGORY_LABELS[activeCategory as ProductCategory]
-              : 'All Jewellery'}
+            {pageHeading}
           </h1>
           <p className="text-xs tracking-[0.14em] uppercase text-muted">
             {items.length} {items.length === 1 ? 'piece' : 'pieces'}
@@ -109,7 +181,7 @@ export default async function ShopPage({
 
           <div className="flex flex-wrap items-center gap-4 text-xs tracking-[0.12em] uppercase">
             <div className="flex items-center gap-2.5 text-muted">
-              <span className="text-muted/70">Sort:</span>
+              <span className="text-muted">Sort:</span>
               <Link
                 href={buildHref(activeCategory, showSold, 'featured')}
                 data-active={activeSort === 'featured' ? 'true' : undefined}

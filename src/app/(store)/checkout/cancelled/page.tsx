@@ -3,6 +3,7 @@ import { ReleaseReservation } from '@/components/release-reservation'
 
 export const metadata = {
   title: 'Checkout Cancelled',
+  robots: { index: false, follow: false },
 }
 
 export default async function CheckoutCancelledPage({
