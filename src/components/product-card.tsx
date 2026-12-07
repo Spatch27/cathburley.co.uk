@@ -16,6 +16,11 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
     product.images[0] ||
     null
 
+  const modelledImage =
+    product.images.find((url) => url.includes('/catalog-modelled/')) || null
+  const hoverImage =
+    modelledImage && modelledImage !== coverImage ? modelledImage : null
+
   const prices = product.variants.map((v) => v.pricePence ?? product.pricePence)
   const minPrice = prices.length > 0 ? Math.min(...prices) : product.pricePence
   const maxPrice = prices.length > 0 ? Math.max(...prices) : product.pricePence
@@ -36,15 +41,30 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
     <Link href={`/shop/${product.slug}`} className="group block">
       <div className="relative aspect-square overflow-hidden bg-linen border border-stone/60 transition-[border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-brass/60 group-hover:shadow-[0_14px_32px_-20px_rgba(28,25,23,0.28)]">
         {coverImage ? (
-          <Image
-            src={coverImage}
-            alt={product.title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045] ${
-              isSoldOut ? 'opacity-65 grayscale-[20%]' : ''
-            }`}
-          />
+          <>
+            <Image
+              src={coverImage}
+              alt={product.title}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                hoverImage ? '' : 'group-hover:scale-[1.04]'
+              } ${isSoldOut ? 'opacity-65 grayscale-[20%]' : ''}`}
+            />
+            {hoverImage && (
+              <Image
+                src={hoverImage}
+                alt=""
+                aria-hidden="true"
+                fill
+                loading="lazy"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className={`hidden [@media(hover:hover)]:block object-cover opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                  isSoldOut ? 'grayscale-[20%]' : ''
+                }`}
+              />
+            )}
+          </>
         ) : (
           <div className="flex h-full w-full items-center justify-center text-muted/40">
             <CathBurleyMonogram className="h-12 w-auto" />
@@ -52,7 +72,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
         )}
 
         {badgeText && (
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 z-10">
             <span
               className={`inline-block px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase backdrop-blur-sm transition-colors duration-300 ${
                 isSoldOut
