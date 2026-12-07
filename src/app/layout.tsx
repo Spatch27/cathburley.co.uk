@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
+import { Libre_Caslon_Display, Plus_Jakarta_Sans } from 'next/font/google'
 import { BagProvider } from '@/components/bag-provider'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({
+const libreCaslon = Libre_Caslon_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
+  weight: ['400'],
+  variable: '--font-caslon',
   display: 'swap',
 })
 
@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en-GB" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html lang="en-GB" className={`${libreCaslon.variable} ${jakarta.variable}`}>
       <body className="min-h-screen bg-ivory text-ink selection:bg-brass/20 selection:text-ink">
         <BagProvider>{children}</BagProvider>
       </body>
