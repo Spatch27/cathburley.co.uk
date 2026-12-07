@@ -224,9 +224,7 @@ export default function AboutPage() {
             cookies. Your shopping bag is stored locally in your browser so your
             chosen pieces stay in your bag as you browse. When you proceed to
             checkout, Stripe uses strictly necessary security and
-            fraud-prevention cookies on{' '}
-            <span className="text-ink">checkout.stripe.com</span> to process
-            your payment safely.
+            fraud-prevention cookies to process your payment safely.
           </p>
         </div>
       </section>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, Lock, Trash2, X } from 'lucide-react'
 import { getBagItemKey, useBag } from '@/components/bag-provider'
 import {
@@ -11,7 +12,12 @@ import {
   ROYAL_MAIL_TRACKED_48_PENCE,
 } from '@/lib/format'
 
+const USE_EMBEDDED_CHECKOUT = Boolean(
+  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+)
+
 export function BagDrawer() {
+  const router = useRouter()
   const { items, isOpen, closeBag, removeItem, removeItems, subtotalPence } =
     useBag()
   const [loading, setLoading] = useState(false)
@@ -42,8 +48,15 @@ export function BagDrawer() {
 
   async function handleCheckout() {
     if (items.length === 0 || loading) return
-    setLoading(true)
     setError(null)
+
+    if (USE_EMBEDDED_CHECKOUT) {
+      closeBag()
+      router.push('/checkout')
+      return
+    }
+
+    setLoading(true)
 
     try {
       const res = await fetch('/api/checkout', {

@@ -19,12 +19,16 @@ const checkoutItemSchema = z.object({
   customOption: z.string().trim().min(1).max(60).optional(),
 })
 
+const checkoutModeSchema = z.enum(['embedded', 'hosted']).optional().default('hosted')
+
 const checkoutSchema = z.union([
   z.object({
     items: z.array(checkoutItemSchema).min(1).max(20),
+    mode: checkoutModeSchema,
   }),
   z.object({
     variantIds: z.array(z.string().uuid()).min(1).max(20),
+    mode: checkoutModeSchema,
   }),
 ])
 
@@ -80,6 +84,9 @@ export async function POST(req: Request) {
     const stripe = getStripe()
     const expiresAtUnix =
       Math.floor(Date.now() / 1000) + RESERVATION_MINUTES * 60
+
+    const checkoutMode = parsed.data.mode
+    const isEmbedded = checkoutMode === 'embedded'
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
@@ -164,8 +171,15 @@ export async function POST(req: Request) {
           )
         ),
       },
-      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/checkout/cancelled?session_id={CHECKOUT_SESSION_ID}`,
+      ...(isEmbedded
+        ? {
+            ui_mode: 'embedded' as const,
+            return_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+          }
+        : {
+            success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+            cancel_url: `${origin}/checkout/cancelled?session_id={CHECKOUT_SESSION_ID}`,
+          }),
     })
 
     await attachSessionToReservation(reservation.token, session.id)
@@ -178,7 +192,11 @@ export async function POST(req: Request) {
       { outcome: 'success' }
     )
 
-    return NextResponse.json({ url: session.url, sessionId: session.id })
+    return NextResponse.json(
+      isEmbedded
+        ? { clientSecret: session.client_secret, sessionId: session.id }
+        : { url: session.url, sessionId: session.id }
+    )
   } catch (err) {
     if (reservationToken) {
       await releaseReservationBySession(reservationToken).catch(() => {})

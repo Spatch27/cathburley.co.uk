@@ -32,6 +32,7 @@ export function getBagItemKey(item: {
 
 interface BagContextValue {
   items: BagItem[]
+  hydrated: boolean
   isOpen: boolean
   openBag: () => void
   closeBag: () => void
@@ -120,6 +121,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
     <BagContext.Provider
       value={{
         items,
+        hydrated,
         isOpen,
         openBag,
         closeBag,
