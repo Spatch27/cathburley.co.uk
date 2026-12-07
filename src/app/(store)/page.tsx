@@ -63,10 +63,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-brass">
-              Handmade in East Devon
-            </p>
-            <h1 className="mt-4 font-serif text-5xl sm:text-6xl leading-[1.05] text-ink">
+            <h1 className="font-serif text-5xl sm:text-6xl leading-[1.05] text-ink">
               Silver and gold jewellery
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted">

@@ -27,7 +27,7 @@ export default function AboutPage() {
             The Maker
           </p>
           <h1 className="mt-3 font-serif text-4xl sm:text-5xl text-ink">
-            Cath Burley Jewellery
+            Cath Burley
           </h1>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
             <p>

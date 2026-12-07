@@ -222,16 +222,18 @@ export function ProductDetailClient({
       {/* Purchase Details */}
       <div className="lg:col-span-5 flex flex-col">
         <div className="border-b border-stone pb-6">
-          <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
-            {isMadeToOrderEnquiry
-              ? 'Sold · Available Made to Order'
-              : product.madeToOrder
-                ? 'Made to Order in East Devon'
-                : product.variants.length > 1
-                  ? `${availableCount} of ${product.variants.length} Available`
-                  : 'Handmade in East Devon'}
-          </p>
-          <h1 className="mt-2 font-serif text-4xl sm:text-[42px] leading-[1.1] text-ink">
+          {(isMadeToOrderEnquiry ||
+            product.madeToOrder ||
+            product.variants.length > 1) && (
+            <p className="mb-2 text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
+              {isMadeToOrderEnquiry
+                ? 'Sold · Available Made to Order'
+                : product.madeToOrder
+                  ? 'Made to Order'
+                  : `${availableCount} of ${product.variants.length} Available`}
+            </p>
+          )}
+          <h1 className="font-serif text-4xl sm:text-[42px] leading-[1.1] text-ink">
             {product.title}
           </h1>
           {product.subtitle && (
