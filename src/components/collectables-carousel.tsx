@@ -180,7 +180,7 @@ export function CollectablesCarousel({
 
               <div className="mt-3 flex items-start justify-between gap-3 px-1">
                 <div>
-                  <h3 className="font-serif text-xl leading-snug text-ink transition-colors duration-300 group-hover:text-brass-dark">
+                  <h3 className="font-sans text-[15px] font-medium leading-snug text-ink transition-colors duration-300 group-hover:text-brass-dark">
                     {product.title}
                   </h3>
                   {product.subtitle && (

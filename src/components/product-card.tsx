@@ -88,7 +88,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-serif text-xl leading-snug text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-brass-dark">
+          <h3 className="font-sans text-[15px] font-medium leading-snug text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-brass-dark">
             {product.title}
           </h3>
           {product.subtitle && (
