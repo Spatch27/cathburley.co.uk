@@ -152,8 +152,7 @@ export function CollectablesCarousel() {
             Beautiful handmade animals around 17cm tall (excluding hats). Made
             from mohair, wool felt, glass eyes and polyester filling. All
             clothes made by hand. Not suitable for children under 14 years of
-            age. Each one takes hours to make which is why each one costs £100
-            to buy.{' '}
+            age. Each one takes hours to make which is why they cost £100!{' '}
             <a
               href={ENQUIRY_HREF}
               className="link-editorial font-medium text-ink hover:text-brass"
