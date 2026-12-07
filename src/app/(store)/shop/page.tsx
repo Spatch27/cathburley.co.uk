@@ -30,14 +30,14 @@ export async function generateMetadata({
   const isKnownCategory = Boolean(cat && cat in CATEGORY_LABELS)
   const label = isKnownCategory
     ? CATEGORY_LABELS[cat as ProductCategory]
-    : 'All Jewellery'
+    : 'All Products'
   const canonical = isKnownCategory ? `/shop?category=${cat}` : '/shop'
   const description = isKnownCategory
     ? CATEGORY_DESCRIPTIONS[cat as ProductCategory]
-    : 'Shop handmade 925 sterling silver, brass, and 24ct gold-plated necklaces, earrings, and bracelets made in East Devon by Cath Burley. Free UK delivery over £75.'
+    : 'Shop handmade 925 sterling silver, brass, and 24ct gold-plated jewellery and handmade collectable animals made in East Devon by Cath Burley. Free UK delivery over £75.'
 
   return {
-    title: isKnownCategory ? `Handmade ${label}` : 'Shop All Jewellery',
+    title: isKnownCategory ? `Handmade ${label}` : 'Shop All Products',
     description,
     alternates: { canonical },
     openGraph: {
@@ -100,7 +100,7 @@ export default async function ShopPage({
     activeCategory !== 'all' && activeCategory in CATEGORY_LABELS
   const pageHeading = isKnownCategory
     ? CATEGORY_LABELS[activeCategory as ProductCategory]
-    : 'All Jewellery'
+    : 'All Products'
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -246,7 +246,7 @@ export default async function ShopPage({
             href="/shop"
             className="btn-outline mt-6 inline-block border border-ink px-6 py-2.5 text-xs tracking-[0.16em] uppercase text-ink hover:bg-ink hover:text-ivory"
           >
-            View All Jewellery
+            View All Products
           </Link>
         </div>
       ) : (

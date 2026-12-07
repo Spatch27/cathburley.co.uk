@@ -56,7 +56,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               <li>
                 <Link href="/shop" className="link-editorial hover:text-ink">
-                  All Jewellery
+                  All Products
                 </Link>
               </li>
               <li>
