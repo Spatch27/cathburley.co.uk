@@ -8,6 +8,10 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import {
+  clearActiveCheckoutSessionId,
+  releaseActiveCheckoutSession,
+} from '@/lib/checkout-session-storage'
 
 export interface BagItem {
   variantId: string
@@ -82,6 +86,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const closeBag = useCallback(() => setIsOpen(false), [])
 
   const addItem = useCallback((item: BagItem) => {
+    void releaseActiveCheckoutSession()
     const key = getBagItemKey(item)
     setItems((prev) => {
       if (prev.some((i) => getBagItemKey(i) === key)) {
@@ -93,6 +98,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const removeItem = useCallback((itemKey: string) => {
+    void releaseActiveCheckoutSession()
     setItems((prev) =>
       prev.filter((i) => getBagItemKey(i) !== itemKey && i.variantId !== itemKey)
     )
@@ -104,6 +110,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const clearBag = useCallback(() => {
+    clearActiveCheckoutSessionId()
     setItems([])
   }, [])
 

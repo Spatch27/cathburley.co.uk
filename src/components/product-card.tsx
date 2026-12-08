@@ -8,8 +8,12 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
   const availableCount = product.variants.filter(
     (v) => v.status === 'available'
   ).length
+  const reservedCount = product.variants.filter(
+    (v) => v.status === 'reserved'
+  ).length
   const totalVariants = product.variants.length
-  const isSoldOut = availableCount === 0
+  const isReservedOnly = availableCount === 0 && reservedCount > 0
+  const isSoldOut = availableCount === 0 && reservedCount === 0
   const coverImage =
     product.images.find((url) => !url.includes('/catalog-modelled/')) ||
     product.variants[0]?.imageUrl ||
@@ -27,15 +31,17 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
   const priceLabel =
     minPrice !== maxPrice ? `From ${formatGBP(minPrice)}` : formatGBP(minPrice)
 
-  const badgeText = isSoldOut
-    ? product.madeToOrder
-      ? 'Sold · Made to Order'
-      : 'Sold'
-    : product.madeToOrder
-      ? 'Made to Order'
-      : totalVariants > 1
-        ? `${availableCount} of ${totalVariants} available`
-        : null
+  const badgeText = isReservedOnly
+    ? 'Reserved'
+    : isSoldOut
+      ? product.madeToOrder
+        ? 'Sold · Made to Order'
+        : 'Sold'
+      : product.madeToOrder
+        ? 'Made to Order'
+        : totalVariants > 1
+          ? `${availableCount} of ${totalVariants} available`
+          : null
 
   return (
     <Link href={`/shop/${product.slug}`} className="group block">

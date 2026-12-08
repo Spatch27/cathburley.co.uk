@@ -20,15 +20,18 @@ const checkoutItemSchema = z.object({
 })
 
 const checkoutModeSchema = z.enum(['embedded', 'hosted']).optional().default('hosted')
+const previousSessionSchema = z.string().min(10).max(200).optional()
 
 const checkoutSchema = z.union([
   z.object({
     items: z.array(checkoutItemSchema).min(1).max(20),
     mode: checkoutModeSchema,
+    previousSessionId: previousSessionSchema,
   }),
   z.object({
     variantIds: z.array(z.string().uuid()).min(1).max(20),
     mode: checkoutModeSchema,
+    previousSessionId: previousSessionSchema,
   }),
 ])
 
@@ -53,6 +56,26 @@ export async function POST(req: Request) {
         { error: 'Please select at least one valid piece.' },
         { status: 400 }
       )
+    }
+
+    // If this shopper already had an open unpaid checkout session in this browser
+    // (e.g. they navigated Back from /checkout to add another item), release and
+    // expire that previous session first so they never lock themselves out.
+    if (parsed.data.previousSessionId) {
+      try {
+        const prevStripe = getStripe()
+        const prevSession = await prevStripe.checkout.sessions.retrieve(
+          parsed.data.previousSessionId
+        )
+        if (prevSession.payment_status !== 'paid') {
+          if (prevSession.status === 'open') {
+            await prevStripe.checkout.sessions.expire(prevSession.id).catch(() => {})
+          }
+          await releaseReservationBySession(prevSession.id)
+        }
+      } catch {
+        // Ignore invalid/already-expired previous session IDs
+      }
     }
 
     const requestedItems =

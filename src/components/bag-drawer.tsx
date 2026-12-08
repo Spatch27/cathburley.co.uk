@@ -7,6 +7,10 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight, Lock, Trash2, X } from 'lucide-react'
 import { getBagItemKey, useBag } from '@/components/bag-provider'
 import {
+  getActiveCheckoutSessionId,
+  setActiveCheckoutSessionId,
+} from '@/lib/checkout-session-storage'
+import {
   formatGBP,
   FREE_SHIPPING_THRESHOLD_PENCE,
   ROYAL_MAIL_TRACKED_48_PENCE,
@@ -59,10 +63,12 @@ export function BagDrawer() {
     setLoading(true)
 
     try {
+      const previousSessionId = getActiveCheckoutSessionId()
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          ...(previousSessionId ? { previousSessionId } : {}),
           items: items.map((i) => ({
             variantId: i.variantId,
             ...(i.customOption ? { customOption: i.customOption } : {}),
@@ -78,6 +84,10 @@ export function BagDrawer() {
         setError(data.error || 'Could not start checkout.')
         setLoading(false)
         return
+      }
+
+      if (data.sessionId) {
+        setActiveCheckoutSessionId(data.sessionId)
       }
 
       if (data.url) {

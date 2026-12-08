@@ -10,6 +10,12 @@ import {
 } from '@stripe/react-stripe-js'
 import { ArrowLeft, Lock } from 'lucide-react'
 import { useBag } from '@/components/bag-provider'
+import {
+  clearActiveCheckoutSessionId,
+  getActiveCheckoutSessionId,
+  setActiveCheckoutSessionId,
+  waitForPendingCheckoutRelease,
+} from '@/lib/checkout-session-storage'
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || ''
 
@@ -40,11 +46,14 @@ export function EmbeddedCheckoutClient() {
 
     async function createSession() {
       try {
+        await waitForPendingCheckoutRelease()
+        const previousSessionId = getActiveCheckoutSessionId()
         const res = await fetch('/api/checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             mode: 'embedded',
+            ...(previousSessionId ? { previousSessionId } : {}),
             items: items.map((i) => ({
               variantId: i.variantId,
               ...(i.customOption ? { customOption: i.customOption } : {}),
@@ -70,7 +79,10 @@ export function EmbeddedCheckoutClient() {
         }
 
         setClientSecret(data.clientSecret)
-        if (data.sessionId) setSessionId(data.sessionId)
+        if (data.sessionId) {
+          setSessionId(data.sessionId)
+          setActiveCheckoutSessionId(data.sessionId)
+        }
       } catch {
         setError('Network error starting checkout. Please try again.')
       }
@@ -81,13 +93,15 @@ export function EmbeddedCheckoutClient() {
 
   async function handleBackToShop() {
     if (releasing) return
-    if (sessionId) {
+    const activeId = sessionId || getActiveCheckoutSessionId()
+    clearActiveCheckoutSessionId()
+    if (activeId) {
       setReleasing(true)
       try {
         await fetch('/api/checkout/release', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sessionId }),
+          body: JSON.stringify({ sessionId: activeId }),
         })
       } catch {
         // Best-effort release; Stripe expires session automatically after 30 min
