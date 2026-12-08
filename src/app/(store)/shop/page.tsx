@@ -4,6 +4,7 @@ import { PRODUCT_CATEGORIES, type ProductCategory } from '@/db/schema'
 import { CATEGORY_LABELS } from '@/lib/format'
 import { getPublishedProducts, type ProductWithVariants } from '@/lib/inventory'
 import { ProductCard } from '@/components/product-card'
+import { ShopFilterTracker } from '@/components/shop-filter-tracker'
 
 export const dynamic = 'force-dynamic'
 
@@ -131,8 +132,11 @@ export default async function ShopPage({
     ],
   }
 
+  const currentShopHref = buildHref(activeCategory, showSold, activeSort)
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+      <ShopFilterTracker href={currentShopHref} label={pageHeading} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

@@ -1,6 +1,4 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
 import {
   getProductBySlug,
   getPublishedProducts,
@@ -14,6 +12,7 @@ import {
 import type { ProductCategory } from '@/db/schema'
 import { ProductDetailClient } from '@/components/product-detail-client'
 import { ProductCard } from '@/components/product-card'
+import { ShopBackLink } from '@/components/shop-back-link'
 
 export const dynamic = 'force-dynamic'
 
@@ -305,13 +304,11 @@ export default async function ProductPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mb-8">
-        <Link
-          href="/shop"
-          className="link-editorial group inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-muted hover:text-ink py-0.5"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1" />
-          Back to Collection
-        </Link>
+        <ShopBackLink
+          productCategory={product.category}
+          fallbackHref={`/shop?category=${product.category}`}
+          fallbackLabel={categoryLabel}
+        />
       </div>
 
       <ProductDetailClient product={product} />
