@@ -7,12 +7,6 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { formatGBP } from '@/lib/format'
 import type { ProductWithVariants } from '@/lib/inventory'
 
-const ENQUIRY_HREF =
-  'mailto:cathburley@live.co.uk?subject=Collectables%20enquiry&body=' +
-  encodeURIComponent(
-    "Hi Cath,\n\nI saw your handmade Collectables on cathburley.co.uk and would love to enquire about buying one.\n\nBest wishes,"
-  )
-
 export function CollectablesCarousel({
   products,
 }: {
@@ -85,14 +79,7 @@ export function CollectablesCarousel({
             from mohair, wool felt, glass eyes and polyester filling. All
             clothes made by hand. Delivered in a dusky pink linen bag. Not
             suitable for children under 14 years of age. Each one takes hours to
-            make which is why they cost £100!{' '}
-            <a
-              href={ENQUIRY_HREF}
-              className="link-editorial font-medium text-ink hover:text-brass"
-            >
-              Get in touch
-            </a>{' '}
-            if you&apos;d like one.
+            make which is why they cost £100!
           </p>
         </div>
 
