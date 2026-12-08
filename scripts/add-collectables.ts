@@ -25,11 +25,11 @@ const COLLECTABLES = [
   },
   {
     sku: 'CB-COL-03',
-    slug: 'bessie',
-    title: 'Bessie',
+    slug: 'arthur',
+    title: 'Arthur',
     subtitle: 'Mohair & Wool Felt · Oatmeal Coat & Striped Trousers',
     description:
-      'Bessie is a handmade collectable cream dog dressed in an oatmeal wool felt coat with button fastening, striped trousers, and a hand-knitted teal scarf. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
+      'Arthur is a handmade collectable cream dog dressed in an oatmeal wool felt coat with button fastening, striped trousers, and a hand-knitted teal scarf. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
     image: '/images/collectables/collectable-3.jpg',
     sortOrder: 103,
   },
@@ -85,11 +85,11 @@ const COLLECTABLES = [
   },
   {
     sku: 'CB-COL-09',
-    slug: 'arthur',
-    title: 'Arthur',
+    slug: 'bessie',
+    title: 'Bessie',
     subtitle: 'Mohair & Wool Felt · Peach Coat & Blue Stripes',
     description:
-      'Arthur is a handmade collectable cream elephant wearing a soft peach wool felt coat with floral fabric button, hand-knitted grey scarf, and blue striped trousers. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
+      'Bessie is a handmade collectable cream elephant wearing a soft peach wool felt coat with floral fabric button, hand-knitted grey scarf, and blue striped trousers. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
     image: '/images/collectables/collectable-9.jpg',
     sortOrder: 109,
   },
