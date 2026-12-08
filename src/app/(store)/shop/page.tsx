@@ -151,7 +151,7 @@ export default async function ShopPage({
         </div>
         <p className="mt-3 max-w-2xl text-sm text-muted">
           {activeCategory === 'collectables'
-            ? 'Beautiful handmade animals around 17cm tall (excluding hats). Made from mohair, wool felt, glass eyes and polyester filling. All clothes made by hand. Not suitable for children under 14 years of age.'
+            ? 'Beautiful handmade animals around 17cm tall (excluding hats). Made from mohair, wool felt, glass eyes and polyester filling. All clothes made by hand. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.'
             : 'Handmade silver, brass, and 24ct gold-plated jewellery, all individually made in my East Devon workshop.'}
         </p>
 
