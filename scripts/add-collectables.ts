@@ -5,11 +5,11 @@ import { products, variants } from '../src/db/schema'
 const COLLECTABLES = [
   {
     sku: 'CB-COL-01',
-    slug: 'winnie',
-    title: 'Winnie',
+    slug: 'wilf',
+    title: 'Wilf',
     subtitle: 'Mohair & Wool Felt · Striped Dungarees & Green Scarf',
     description:
-      'Winnie is a handmade collectable ginger dog dressed in striped dungarees, a hand-knitted green scarf, and a mint felt party hat with yellow pom-pom. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
+      'Wilf is a handmade collectable ginger dog dressed in striped dungarees, a hand-knitted green scarf, and a mint felt party hat with yellow pom-pom. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
     image: '/images/collectables/collectable-1.jpg',
     sortOrder: 101,
   },
@@ -65,31 +65,31 @@ const COLLECTABLES = [
   },
   {
     sku: 'CB-COL-07',
-    slug: 'wilf',
-    title: 'Wilf',
+    slug: 'sid',
+    title: 'Sid',
     subtitle: 'Mohair & Wool Felt · Hand-Knitted Jumper & Blue Stripes',
     description:
-      'Wilf is a handmade collectable cream dog wearing a hand-knitted green striped jumper, blue knitted scarf, and blue striped trousers. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
+      'Sid is a handmade collectable cream dog wearing a hand-knitted green striped jumper, blue knitted scarf, and blue striped trousers. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
     image: '/images/collectables/collectable-7.jpg',
     sortOrder: 107,
   },
   {
     sku: 'CB-COL-08',
-    slug: 'arthur',
-    title: 'Arthur',
+    slug: 'dilly',
+    title: 'Dilly',
     subtitle: 'Mohair & Wool Felt · Pink Crown, Blush Coat & Floral Dress',
     description:
-      'Arthur is a handmade collectable cream dog wearing a deep pink felt crown, blush wool felt coat, and red floral print dress. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
+      'Dilly is a handmade collectable cream dog wearing a deep pink felt crown, blush wool felt coat, and red floral print dress. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
     image: '/images/collectables/collectable-8.jpg',
     sortOrder: 108,
   },
   {
     sku: 'CB-COL-09',
-    slug: 'sid',
-    title: 'Sid',
+    slug: 'arthur',
+    title: 'Arthur',
     subtitle: 'Mohair & Wool Felt · Peach Coat & Blue Stripes',
     description:
-      'Sid is a handmade collectable cream elephant wearing a soft peach wool felt coat with floral fabric button, hand-knitted grey scarf, and blue striped trousers. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
+      'Arthur is a handmade collectable cream elephant wearing a soft peach wool felt coat with floral fabric button, hand-knitted grey scarf, and blue striped trousers. Made from mohair, wool felt, glass eyes and polyester filling — all clothes made by hand in my East Devon workshop. Delivered in a dusky pink linen bag. Not suitable for children under 14 years of age.',
     image: '/images/collectables/collectable-9.jpg',
     sortOrder: 109,
   },
@@ -99,6 +99,20 @@ async function main() {
   const db = getDb()
   const now = new Date()
 
+  // Pass 1: temporarily park existing slugs so swapping names (e.g. wilf/sid/arthur) never hits unique constraint
+  for (const item of COLLECTABLES) {
+    const existingVariant = await db.query.variants.findFirst({
+      where: eq(variants.sku, item.sku),
+    })
+    if (existingVariant) {
+      await db
+        .update(products)
+        .set({ slug: `tmp-${item.sku.toLowerCase()}`, updatedAt: now })
+        .where(eq(products.id, existingVariant.productId))
+    }
+  }
+
+  // Pass 2: write final confirmed names, slugs, descriptions & sortOrder
   for (const item of COLLECTABLES) {
     const existingVariant = await db.query.variants.findFirst({
       where: eq(variants.sku, item.sku),
