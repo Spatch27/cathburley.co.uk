@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { track } from '@vercel/analytics'
 import { ArrowRight, Lock, Trash2, X } from 'lucide-react'
 import { getBagItemKey, useBag } from '@/components/bag-provider'
 import {
@@ -91,6 +92,7 @@ export function BagDrawer() {
       }
 
       if (data.url) {
+        track('begin_checkout', { items: items.length })
         window.location.href = data.url
       } else {
         setError('Checkout URL missing. Please try again.')
@@ -231,6 +233,11 @@ export function BagDrawer() {
                                 {item.variantLabel}
                               </p>
                             )}
+                          {item.photoNote && (
+                            <p className="mt-0.5 text-[11px] text-brass-dark">
+                              {item.photoNote}
+                            </p>
+                          )}
                           {item.madeToOrder && (
                             <p className="mt-0.5 text-[11px] text-brass">
                               Made to order

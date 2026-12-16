@@ -98,7 +98,7 @@ export default function AboutPage() {
         </h2>
         <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
           <p>
-            All available pieces are ready to post and sent within 2–3 working
+            All available jewellery is ready to post and sent within 2–3 working
             days in a presentation box:
           </p>
           <ul className="list-disc pl-5 space-y-2">
@@ -113,6 +113,19 @@ export default function AboutPage() {
               </strong>{' '}
               {formatGBP(ROYAL_MAIL_SPECIAL_DELIVERY_PENCE)} — next-working-day
               tracked and fully insured delivery once posted.
+            </li>
+            <li>
+              <strong className="text-ink">
+                Made-to-order personalised letter necklaces:
+              </strong>{' '}
+              Individually made to order in my workshop — please allow 5–7
+              working days for 925 sterling silver, or 1–2 weeks for 24ct gold
+              plate.
+            </li>
+            <li>
+              <strong className="text-ink">Collectables:</strong> Handmade
+              collectable animals arrive in a dusky pink linen bag within 2–3
+              working days.
             </li>
           </ul>
           <p>
@@ -137,17 +150,25 @@ export default function AboutPage() {
         <h2 className="mt-2 font-serif text-3xl text-ink">Jewellery Care</h2>
         <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
           <p>
-            Sterling silver naturally develops a soft patina over time. To keep
-            your jewellery looking its best:
+            With a little care, your jewellery will stay looking its best for
+            years to come:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              Remove before swimming, showering, or applying perfumes and
-              lotions.
+              Remove before swimming, showering, exercising, or applying
+              perfumes, hairspray, and lotions.
             </li>
             <li>
-              Store in its box or a closed pouch away from humidity when not
-              being worn.
+              <strong className="text-ink">For 24ct gold-plated pieces:</strong>{' '}
+              gold plating wears gently over time. Avoid silver dips, liquid
+              jewellery cleaners, and abrasive cloths — simply wipe gently with
+              a clean, dry, lint-free cloth after wearing.
+            </li>
+            <li>
+              <strong className="text-ink">For sterling silver and brass:</strong>{' '}
+              both metals naturally develop a soft patina over time. Store
+              pieces separately in their box or a closed pouch away from humidity
+              when not being worn.
             </li>
           </ul>
         </div>
@@ -220,10 +241,12 @@ export default function AboutPage() {
           </p>
           <p>
             <strong className="text-ink">Cookies &amp; browser storage:</strong>{' '}
-            This website does not use advertising, analytics, or tracking
-            cookies. Your shopping bag is stored locally in your browser so your
-            chosen pieces stay in your bag as you browse. When you proceed to
-            checkout, Stripe uses strictly necessary security and
+            This website does not use advertising or tracking cookies. I use
+            privacy-friendly, cookieless page analytics to understand how
+            visitors browse the shop — no personal data is collected and no
+            cookies are set. Your shopping bag is stored locally in your browser
+            so your chosen pieces stay in your bag as you browse. When you
+            proceed to checkout, Stripe uses strictly necessary security and
             fraud-prevention cookies to process your payment safely.
           </p>
         </div>

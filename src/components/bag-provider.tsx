@@ -20,6 +20,7 @@ export interface BagItem {
   productTitle: string
   variantLabel: string
   customOption?: string
+  photoNote?: string
   madeToOrder?: boolean
   pricePence: number
   imageUrl: string | null

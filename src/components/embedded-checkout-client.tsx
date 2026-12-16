@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { track } from '@vercel/analytics'
 import { loadStripe } from '@stripe/stripe-js'
 import {
   EmbeddedCheckout,
@@ -79,6 +80,7 @@ export function EmbeddedCheckoutClient() {
         }
 
         setClientSecret(data.clientSecret)
+        track('begin_checkout', { items: items.length })
         if (data.sessionId) {
           setSessionId(data.sessionId)
           setActiveCheckoutSessionId(data.sessionId)

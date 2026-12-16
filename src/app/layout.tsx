@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { Libre_Caslon_Display, Plus_Jakarta_Sans } from 'next/font/google'
 import { BagProvider } from '@/components/bag-provider'
 import './globals.css'
@@ -73,6 +74,7 @@ export default function RootLayout({
     <html lang="en-GB" className={`${libreCaslon.variable} ${jakarta.variable}`}>
       <body className="min-h-screen bg-ivory text-ink selection:bg-brass/20 selection:text-ink">
         <BagProvider>{children}</BagProvider>
+        <Analytics />
       </body>
     </html>
   )

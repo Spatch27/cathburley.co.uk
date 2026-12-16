@@ -56,3 +56,131 @@ export function getEffectiveVariantStatus(variant: {
       : new Date(variant.reservedUntil)
   return expiresAt.getTime() > Date.now() ? 'reserved' : 'available'
 }
+
+export interface PhotographedFinishNote {
+  badge: string
+  detail: string
+  bagNote: string
+}
+
+export function getPhotographedFinishNote(
+  product: {
+    variants: Array<{ id: string; label: string; imageUrl: string | null }>
+  },
+  selectedVariant:
+    | { id: string; label: string; imageUrl: string | null }
+    | undefined
+): PhotographedFinishNote | null {
+  if (
+    product.variants.length <= 1 ||
+    !selectedVariant ||
+    selectedVariant.imageUrl ||
+    selectedVariant.id === product.variants[0]?.id
+  ) {
+    return null
+  }
+
+  const photographed = product.variants[0].label
+  const selected = selectedVariant.label
+
+  if (
+    /gold/i.test(photographed) &&
+    /silver/i.test(selected) &&
+    !/gold/i.test(selected)
+  ) {
+    return {
+      badge: 'Shown in 24ct gold plate',
+      detail:
+        'Photographed in 24ct gold plate — your chosen piece will be supplied in 925 sterling silver.',
+      bagNote: 'Photo shows gold · Supplied in 925 sterling silver',
+    }
+  }
+
+  if (
+    /silver/i.test(photographed) &&
+    !/gold/i.test(photographed) &&
+    /gold/i.test(selected)
+  ) {
+    return {
+      badge: 'Shown in 925 sterling silver',
+      detail:
+        'Photographed in 925 sterling silver — your chosen piece will be supplied in 24ct gold plate.',
+      bagNote: 'Photo shows silver · Supplied in 24ct gold plate',
+    }
+  }
+
+  return null
+}
+
+export function getMultiVariantLabel(
+  variants: Array<{ label: string; status: VariantStatus }>,
+  mode: 'card' | 'pdp'
+): string | null {
+  if (variants.length <= 1) return null
+  const available = variants.filter((v) => v.status === 'available')
+  if (available.length === 0) return null
+
+  const allMetal = variants.every((v) => /gold|silver|brass/i.test(v.label))
+  if (allMetal) {
+    const hasGold = available.some((v) => /gold/i.test(v.label))
+    const hasSilver = available.some(
+      (v) => /silver/i.test(v.label) && !/gold/i.test(v.label)
+    )
+    if (hasGold && hasSilver) {
+      return mode === 'card' ? 'Gold & Silver' : 'Available in Gold & Silver'
+    }
+    if (hasGold) {
+      return mode === 'card' ? 'Gold Only' : 'Available in 24ct Gold Plate'
+    }
+    if (hasSilver) {
+      return mode === 'card'
+        ? 'Silver Only'
+        : 'Available in 925 Sterling Silver'
+    }
+  }
+
+  if (available.length > 1) {
+    return mode === 'card'
+      ? `${available.length} Styles`
+      : `${available.length} Styles Available`
+  }
+  return mode === 'card' ? '1 Style Left' : 'Last Style Available'
+}
+
+export type MetalFinishFilter = 'silver' | 'gold' | 'brass'
+
+export function matchesMetalFinish(
+  product: {
+    category: string
+    title: string
+    materials: string
+    variants: Array<{ label: string }>
+  },
+  finish: MetalFinishFilter
+): boolean {
+  if (product.category === 'collectables') return false
+  const materialsLower = product.materials.toLowerCase()
+  const titleLower = product.title.toLowerCase()
+
+  if (finish === 'silver') {
+    return (
+      product.variants.some(
+        (v) => /silver/i.test(v.label) && !/gold/i.test(v.label)
+      ) ||
+      titleLower.includes('silver') ||
+      materialsLower.includes('solid 925 sterling silver')
+    )
+  }
+
+  if (finish === 'gold') {
+    return (
+      product.variants.some((v) => /gold/i.test(v.label)) ||
+      materialsLower.includes('gold')
+    )
+  }
+
+  return (
+    product.variants.some((v) => /brass/i.test(v.label)) ||
+    materialsLower.includes('brass')
+  )
+}

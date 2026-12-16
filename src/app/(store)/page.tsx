@@ -133,8 +133,58 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Gift & Finish Shortcuts */}
+      <section
+        aria-label="Shop by finish and gift"
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14"
+      >
+        <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">
+          Shop by Finish &amp; Gift
+        </p>
+        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            {
+              title: 'Gifts Under £75',
+              subtext: 'Studs & drops from £45',
+              href: '/shop?price=under-75',
+            },
+            {
+              title: 'Personalised',
+              subtext: 'Made-to-order A–Z letters',
+              href: '/shop/letter-with-heart-necklace',
+            },
+            {
+              title: 'Sterling Silver',
+              subtext: 'Handmade 925 silver',
+              href: '/shop?finish=silver',
+            },
+            {
+              title: '24ct Gold Plated',
+              subtext: 'Warm hammered gold plate',
+              href: '/shop?finish=gold',
+            },
+          ].map((shortcut) => (
+            <Link
+              key={shortcut.title}
+              href={shortcut.href}
+              className="group flex flex-col justify-between border border-stone bg-linen/40 p-4 sm:p-5 transition-colors duration-300 hover:border-ink hover:bg-linen/80"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-serif text-xl sm:text-2xl leading-tight text-ink group-hover:text-brass-dark transition-colors">
+                  {shortcut.title}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 mt-1 text-brass transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+              </div>
+              <span className="mt-2 text-xs text-muted">
+                {shortcut.subtext}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Featured Collection Grid */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone pb-6">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-brass">

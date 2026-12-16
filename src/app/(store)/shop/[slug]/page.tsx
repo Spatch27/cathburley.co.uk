@@ -205,8 +205,8 @@ export default async function ProductPage({
       '@type': 'ShippingDeliveryTime',
       handlingTime: {
         '@type': 'QuantitativeValue',
-        minValue: 2,
-        maxValue: 3,
+        minValue: product.slug === 'letter-with-heart-necklace' ? 5 : 2,
+        maxValue: product.slug === 'letter-with-heart-necklace' ? 10 : 3,
         unitCode: 'DAY',
       },
       transitTime: {

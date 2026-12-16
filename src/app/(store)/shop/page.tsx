@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PRODUCT_CATEGORIES, type ProductCategory } from '@/db/schema'
-import { CATEGORY_LABELS } from '@/lib/format'
+import {
+  CATEGORY_LABELS,
+  matchesMetalFinish,
+  type MetalFinishFilter,
+} from '@/lib/format'
 import { getPublishedProducts, type ProductWithVariants } from '@/lib/inventory'
 import { ProductCard } from '@/components/product-card'
 import { ShopFilterTracker } from '@/components/shop-filter-tracker'
@@ -24,7 +28,13 @@ const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; sold?: string; sort?: string }>
+  searchParams: Promise<{
+    category?: string
+    finish?: string
+    price?: string
+    sold?: string
+    sort?: string
+  }>
 }): Promise<Metadata> {
   const params = await searchParams
   const cat = params.category
@@ -50,6 +60,15 @@ export async function generateMetadata({
 }
 
 type SortKey = 'featured' | 'price-asc' | 'price-desc'
+type FinishFilter = 'all' | MetalFinishFilter
+type PriceFilter = 'all' | 'under-75'
+
+const FINISH_OPTIONS: Array<{ key: FinishFilter; label: string }> = [
+  { key: 'all', label: 'All' },
+  { key: 'silver', label: 'Sterling Silver' },
+  { key: 'gold', label: '24ct Gold Plated' },
+  { key: 'brass', label: 'Brass' },
+]
 
 function getMinPrice(p: ProductWithVariants): number {
   const prices = p.variants.map((v) => v.pricePence ?? p.pricePence)
@@ -59,10 +78,24 @@ function getMinPrice(p: ProductWithVariants): number {
 export default async function ShopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; sold?: string; sort?: string }>
+  searchParams: Promise<{
+    category?: string
+    finish?: string
+    price?: string
+    sold?: string
+    sort?: string
+  }>
 }) {
   const params = await searchParams
   const activeCategory = params.category || 'all'
+  const activeFinish: FinishFilter =
+    params.finish === 'silver' ||
+    params.finish === 'gold' ||
+    params.finish === 'brass'
+      ? params.finish
+      : 'all'
+  const activePrice: PriceFilter =
+    params.price === 'under-75' ? 'under-75' : 'all'
   const showSold = params.sold !== 'hide'
   const activeSort: SortKey =
     params.sort === 'price-asc' || params.sort === 'price-desc'
@@ -77,10 +110,22 @@ export default async function ShopPage({
     allItems.some((item) => item.category === cat)
   )
 
-  const filtered =
+  const categoryFiltered =
     activeCategory === 'all'
       ? allItems
       : allItems.filter((item) => item.category === activeCategory)
+
+  const finishFiltered =
+    activeFinish === 'all'
+      ? categoryFiltered
+      : categoryFiltered.filter((item) =>
+          matchesMetalFinish(item, activeFinish)
+        )
+
+  const filtered =
+    activePrice === 'under-75'
+      ? finishFiltered.filter((item) => getMinPrice(item) <= 7500)
+      : finishFiltered
 
   const items = [...filtered].sort((a, b) => {
     if (activeSort === 'price-asc') return getMinPrice(a) - getMinPrice(b)
@@ -88,9 +133,17 @@ export default async function ShopPage({
     return a.sortOrder - b.sortOrder
   })
 
-  const buildHref = (cat: string, sold: boolean, sort: SortKey) => {
+  const buildHref = (
+    cat: string,
+    sold: boolean,
+    sort: SortKey,
+    finish: FinishFilter = activeFinish,
+    price: PriceFilter = activePrice
+  ) => {
     const q = new URLSearchParams()
     if (cat !== 'all') q.set('category', cat)
+    if (finish !== 'all') q.set('finish', finish)
+    if (price !== 'all') q.set('price', price)
     if (!sold) q.set('sold', 'hide')
     if (sort !== 'featured') q.set('sort', sort)
     const qs = q.toString()
@@ -99,9 +152,36 @@ export default async function ShopPage({
 
   const isKnownCategory =
     activeCategory !== 'all' && activeCategory in CATEGORY_LABELS
+  const finishLabel =
+    activeFinish === 'silver'
+      ? 'Sterling Silver'
+      : activeFinish === 'gold'
+        ? '24ct Gold Plated'
+        : activeFinish === 'brass'
+          ? 'Brass'
+          : null
   const pageHeading = isKnownCategory
     ? CATEGORY_LABELS[activeCategory as ProductCategory]
-    : 'All Products'
+    : activePrice === 'under-75' && !finishLabel
+      ? 'Gifts Under £75'
+      : finishLabel ?? 'All Products'
+
+  const trackerLabel = isKnownCategory
+    ? [
+        pageHeading,
+        finishLabel,
+        activePrice === 'under-75' ? 'Under £75' : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : finishLabel && activePrice === 'under-75'
+      ? `${finishLabel} Under £75`
+      : pageHeading
+
+  const hasActiveFilters =
+    activeCategory !== 'all' ||
+    activeFinish !== 'all' ||
+    activePrice !== 'all'
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -132,11 +212,17 @@ export default async function ShopPage({
     ],
   }
 
-  const currentShopHref = buildHref(activeCategory, showSold, activeSort)
+  const currentShopHref = buildHref(
+    activeCategory,
+    showSold,
+    activeSort,
+    activeFinish,
+    activePrice
+  )
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-16">
-      <ShopFilterTracker href={currentShopHref} label={pageHeading} />
+      <ShopFilterTracker href={currentShopHref} label={trackerLabel} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -236,12 +322,72 @@ export default async function ShopPage({
             </Link>
           </div>
         </div>
+
+        <div className="mt-4 pt-4 border-t border-stone/60 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="tracking-[0.12em] uppercase text-muted mr-1">
+              Finish:
+            </span>
+            {FINISH_OPTIONS.map((option) => (
+              <Link
+                key={option.key}
+                href={buildHref(
+                  activeCategory,
+                  showSold,
+                  activeSort,
+                  option.key,
+                  activePrice
+                )}
+                className={`btn-outline px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase border ${
+                  activeFinish === option.key
+                    ? 'border-ink bg-ink text-ivory'
+                    : 'border-stone text-muted hover:border-ink hover:bg-linen/70 hover:text-ink'
+                }`}
+              >
+                {option.label}
+              </Link>
+            ))}
+
+            <span className="hidden sm:inline text-stone mx-1">|</span>
+
+            <span className="tracking-[0.12em] uppercase text-muted mr-1">
+              Price:
+            </span>
+            <Link
+              href={buildHref(
+                activeCategory,
+                showSold,
+                activeSort,
+                activeFinish,
+                activePrice === 'under-75' ? 'all' : 'under-75'
+              )}
+              className={`btn-outline px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase border ${
+                activePrice === 'under-75'
+                  ? 'border-ink bg-ink text-ivory'
+                  : 'border-stone text-muted hover:border-ink hover:bg-linen/70 hover:text-ink'
+              }`}
+            >
+              Under £75
+            </Link>
+          </div>
+
+          {hasActiveFilters && (
+            <Link
+              href={buildHref('all', showSold, activeSort, 'all', 'all')}
+              className="link-editorial text-[11px] tracking-[0.12em] uppercase text-muted hover:text-ink py-0.5"
+            >
+              Clear filters
+            </Link>
+          )}
+        </div>
       </div>
 
       {items.length === 0 ? (
         <div className="py-24 text-center">
           <p className="font-serif text-2xl text-ink">
-            No pieces currently listed in this category
+            {hasActiveFilters
+              ? 'No pieces match these filters'
+              : 'No pieces currently listed in this category'}
           </p>
           <p className="mt-2 text-sm text-muted">
             Check back soon for new pieces or view the full collection.

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { formatGBP } from '@/lib/format'
+import { formatGBP, getMultiVariantLabel } from '@/lib/format'
 import type { ProductWithVariants } from '@/lib/inventory'
 import { CathBurleyMonogram } from '@/components/brand-logo'
 
@@ -31,6 +31,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
   const priceLabel =
     minPrice !== maxPrice ? `From ${formatGBP(minPrice)}` : formatGBP(minPrice)
 
+  const multiVariantBadge = getMultiVariantLabel(product.variants, 'card')
   const badgeText = isReservedOnly
     ? 'Reserved'
     : isSoldOut
@@ -40,7 +41,7 @@ export function ProductCard({ product }: { product: ProductWithVariants }) {
       : product.madeToOrder
         ? 'Made to Order'
         : totalVariants > 1
-          ? `${availableCount} of ${totalVariants} available`
+          ? multiVariantBadge
           : null
 
   return (
